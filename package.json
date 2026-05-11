@@ -1,0 +1,20 @@
+{
+  "name": "claint_first_project",
+  "version": "1.0.0",
+  "description": "Design the client side of the project",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+    
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HLando/First_Project.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/HLando/First_Project/issues"
+  },
+  "homepage": "https://github.com/HLando/First_Project#readme"
+}
