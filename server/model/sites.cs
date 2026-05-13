@@ -1,5 +1,7 @@
 using System.ComponentModel.DataAnnotations;
-
+// using System.Collections.Generic;
+// using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 namespace server.Model
 {
    public  class Sites
@@ -10,8 +12,10 @@ namespace server.Model
         public int X{get;set;}
         public int Y{get;set;}
         public Guid InterestsId{get;set;}
+        [ForeignKey("InterestsId")]
         public Interests Interests{get;set;}
         public Guid EreaId{get;set;}
+        [ForeignKey("EreaId")]
         public Erea Ereas{get;set;}
         public List<DetailsOfLtinerary> detailsOfLtinerary{get;set;}
 

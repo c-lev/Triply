@@ -24,17 +24,21 @@ namespace server.Migrations
 
             modelBuilder.Entity("server.Model.DetailsOfLtinerary", b =>
                 {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<Guid>("LtinerarieId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("SiteId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("LtinerariesId")
+                    b.Property<Guid>("LtineraryId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("Place")
                         .HasColumnType("int");
+
+                    b.Property<Guid>("SiteId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("SitesId")
                         .HasColumnType("uniqueidentifier");
@@ -42,9 +46,9 @@ namespace server.Migrations
                     b.Property<int>("Time")
                         .HasColumnType("int");
 
-                    b.HasKey("LtinerarieId", "SiteId");
+                    b.HasKey("Id");
 
-                    b.HasIndex("LtinerariesId");
+                    b.HasIndex("LtineraryId");
 
                     b.HasIndex("SitesId");
 
@@ -226,9 +230,9 @@ namespace server.Migrations
 
             modelBuilder.Entity("server.Model.DetailsOfLtinerary", b =>
                 {
-                    b.HasOne("server.Model.Ltinerary", "Ltineraries")
+                    b.HasOne("server.Model.Ltinerary", "Ltinerary")
                         .WithMany("detailsOfLtinerary")
-                        .HasForeignKey("LtinerariesId")
+                        .HasForeignKey("LtineraryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -238,7 +242,7 @@ namespace server.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Ltineraries");
+                    b.Navigation("Ltinerary");
 
                     b.Navigation("Sites");
                 });

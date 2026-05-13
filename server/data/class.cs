@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using server.Model;
+
 namespace server.Data
 {
 
@@ -25,10 +26,24 @@ namespace server.Data
 
           protected override void OnModelCreating(ModelBuilder modelBuilder)
           {
-               modelBuilder.Entity<DetailsOfLtinerary>()
-                   .HasKey(c => new { c.LtinerarieId, c.SiteId });
+     //           modelBuilder.Entity<DetailsOfLtinerary>()
+     //               .HasKey(c => new { c.LtinerarieId, c.SiteId });
+
+     //           modelBuilder.Entity<DetailsOfLtinerary>()
+     //  .HasOne(d => d.Sites)             // כל מופע של DetailsOfLtinerary שייך ל-Site אחד
+     //  .WithMany(s => s.detailsOfLtinerary) // לכל Site יכולים להיות כמה מופעים של DetailsOfLtinerary
+     //  .HasForeignKey(d => d.SiteId)
+     //  .OnDelete(DeleteBehavior.Restrict);
+     //           base.OnModelCreating(modelBuilder);
+
+     //           modelBuilder.Entity<DetailsOfLtinerary>()
+     //       .HasOne(d => d.Ltinerary)             // כל מופע של DetailsOfLtinerary שייך ל-Site אחד
+     //       .WithMany(s => s.detailsOfLtinerary) // לכל Site יכולים להיות כמה מופעים של DetailsOfLtinerary
+     //       .HasForeignKey(d => d.LtinerarieId)
+     //       .OnDelete(DeleteBehavior.Restrict);
+     //           base.OnModelCreating(modelBuilder);
           }
-          
+
 
 
      }
