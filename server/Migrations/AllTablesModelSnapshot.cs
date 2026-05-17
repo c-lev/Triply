@@ -31,16 +31,10 @@ namespace server.Migrations
                     b.Property<Guid>("LtinerarieId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("LtineraryId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<int>("Place")
                         .HasColumnType("int");
 
                     b.Property<Guid>("SiteId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("SitesId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("Time")
@@ -48,9 +42,9 @@ namespace server.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("LtineraryId");
+                    b.HasIndex("LtinerarieId");
 
-                    b.HasIndex("SitesId");
+                    b.HasIndex("SiteId");
 
                     b.ToTable("detailsOfLtineraries");
                 });
@@ -147,9 +141,6 @@ namespace server.Migrations
                     b.Property<Guid>("AreaId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("AreasId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<DateTime>("DateTime")
                         .HasColumnType("datetime2");
 
@@ -162,13 +153,7 @@ namespace server.Migrations
                     b.Property<Guid>("TypeId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("TypesId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<Guid>("UserId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("UsersId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("X")
@@ -179,13 +164,13 @@ namespace server.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("AreasId");
+                    b.HasIndex("AreaId");
 
                     b.HasIndex("InterestsId");
 
-                    b.HasIndex("TypesId");
+                    b.HasIndex("TypeId");
 
-                    b.HasIndex("UsersId");
+                    b.HasIndex("UserId");
 
                     b.ToTable("startDataBases");
                 });
@@ -232,14 +217,14 @@ namespace server.Migrations
                 {
                     b.HasOne("server.Model.Ltinerary", "Ltinerary")
                         .WithMany("detailsOfLtinerary")
-                        .HasForeignKey("LtineraryId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .HasForeignKey("LtinerarieId")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("server.Model.Sites", "Sites")
                         .WithMany("detailsOfLtinerary")
-                        .HasForeignKey("SitesId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .HasForeignKey("SiteId")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Ltinerary");
@@ -263,13 +248,13 @@ namespace server.Migrations
                     b.HasOne("server.Model.Erea", "Ereas")
                         .WithMany("sites")
                         .HasForeignKey("EreaId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("server.Model.Interests", "Interests")
                         .WithMany("sites")
                         .HasForeignKey("InterestsId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Ereas");
@@ -281,26 +266,26 @@ namespace server.Migrations
                 {
                     b.HasOne("server.Model.Erea", "Areas")
                         .WithMany("startDataBase")
-                        .HasForeignKey("AreasId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .HasForeignKey("AreaId")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("server.Model.Interests", "Interests")
                         .WithMany("startDataBases")
                         .HasForeignKey("InterestsId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("server.Model.Types", "Types")
                         .WithMany("startDataBase")
-                        .HasForeignKey("TypesId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .HasForeignKey("TypeId")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("server.Model.Users", "Users")
                         .WithMany("startDataBase")
-                        .HasForeignKey("UsersId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Areas");
