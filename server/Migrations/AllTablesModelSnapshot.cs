@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using server.Data;
+using Server.Data;
 
 #nullable disable
 
@@ -22,13 +22,13 @@ namespace server.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("server.Model.DetailsOfLtinerary", b =>
+            modelBuilder.Entity("Server.Model.DetailsOfLtinerary", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("LtinerarieId")
+                    b.Property<Guid>("LtineraryId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("Place")
@@ -42,14 +42,14 @@ namespace server.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("LtinerarieId");
+                    b.HasIndex("LtineraryId");
 
                     b.HasIndex("SiteId");
 
                     b.ToTable("detailsOfLtineraries");
                 });
 
-            modelBuilder.Entity("server.Model.Erea", b =>
+            modelBuilder.Entity("Server.Model.Erea", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -64,7 +64,7 @@ namespace server.Migrations
                     b.ToTable("ereas");
                 });
 
-            modelBuilder.Entity("server.Model.Interests", b =>
+            modelBuilder.Entity("Server.Model.Interests", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -79,7 +79,7 @@ namespace server.Migrations
                     b.ToTable("interests");
                 });
 
-            modelBuilder.Entity("server.Model.Ltinerary", b =>
+            modelBuilder.Entity("Server.Model.Ltinerary", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -87,9 +87,6 @@ namespace server.Migrations
 
                     b.Property<DateTime>("DateTime")
                         .HasColumnType("datetime2");
-
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("UsersId")
                         .HasColumnType("uniqueidentifier");
@@ -101,7 +98,7 @@ namespace server.Migrations
                     b.ToTable("ltineraries");
                 });
 
-            modelBuilder.Entity("server.Model.Sites", b =>
+            modelBuilder.Entity("Server.Model.Sites", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -132,50 +129,7 @@ namespace server.Migrations
                     b.ToTable("sites");
                 });
 
-            modelBuilder.Entity("server.Model.StartDataBase", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("AreaId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime>("DateTime")
-                        .HasColumnType("datetime2");
-
-                    b.Property<Guid>("InterestsId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<int>("TripDuration")
-                        .HasColumnType("int");
-
-                    b.Property<Guid>("TypeId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<int>("X")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Y")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("AreaId");
-
-                    b.HasIndex("InterestsId");
-
-                    b.HasIndex("TypeId");
-
-                    b.HasIndex("UserId");
-
-                    b.ToTable("startDataBases");
-                });
-
-            modelBuilder.Entity("server.Model.Types", b =>
+            modelBuilder.Entity("Server.Model.Types", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -190,7 +144,7 @@ namespace server.Migrations
                     b.ToTable("types");
                 });
 
-            modelBuilder.Entity("server.Model.Users", b =>
+            modelBuilder.Entity("Server.Model.Users", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -213,15 +167,15 @@ namespace server.Migrations
                     b.ToTable("users");
                 });
 
-            modelBuilder.Entity("server.Model.DetailsOfLtinerary", b =>
+            modelBuilder.Entity("Server.Model.DetailsOfLtinerary", b =>
                 {
-                    b.HasOne("server.Model.Ltinerary", "Ltinerary")
+                    b.HasOne("Server.Model.Ltinerary", "Ltinerary")
                         .WithMany("detailsOfLtinerary")
-                        .HasForeignKey("LtinerarieId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasForeignKey("LtineraryId")
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("server.Model.Sites", "Sites")
+                    b.HasOne("Server.Model.Sites", "Sites")
                         .WithMany("detailsOfLtinerary")
                         .HasForeignKey("SiteId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -232,9 +186,9 @@ namespace server.Migrations
                     b.Navigation("Sites");
                 });
 
-            modelBuilder.Entity("server.Model.Ltinerary", b =>
+            modelBuilder.Entity("Server.Model.Ltinerary", b =>
                 {
-                    b.HasOne("server.Model.Users", "Users")
+                    b.HasOne("Server.Model.Users", "Users")
                         .WithMany("ltinerary")
                         .HasForeignKey("UsersId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -243,15 +197,15 @@ namespace server.Migrations
                     b.Navigation("Users");
                 });
 
-            modelBuilder.Entity("server.Model.Sites", b =>
+            modelBuilder.Entity("Server.Model.Sites", b =>
                 {
-                    b.HasOne("server.Model.Erea", "Ereas")
+                    b.HasOne("Server.Model.Erea", "Ereas")
                         .WithMany("sites")
                         .HasForeignKey("EreaId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("server.Model.Interests", "Interests")
+                    b.HasOne("Server.Model.Interests", "Interests")
                         .WithMany("sites")
                         .HasForeignKey("InterestsId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -262,75 +216,29 @@ namespace server.Migrations
                     b.Navigation("Interests");
                 });
 
-            modelBuilder.Entity("server.Model.StartDataBase", b =>
-                {
-                    b.HasOne("server.Model.Erea", "Areas")
-                        .WithMany("startDataBase")
-                        .HasForeignKey("AreaId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("server.Model.Interests", "Interests")
-                        .WithMany("startDataBases")
-                        .HasForeignKey("InterestsId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("server.Model.Types", "Types")
-                        .WithMany("startDataBase")
-                        .HasForeignKey("TypeId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("server.Model.Users", "Users")
-                        .WithMany("startDataBase")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("Areas");
-
-                    b.Navigation("Interests");
-
-                    b.Navigation("Types");
-
-                    b.Navigation("Users");
-                });
-
-            modelBuilder.Entity("server.Model.Erea", b =>
+            modelBuilder.Entity("Server.Model.Erea", b =>
                 {
                     b.Navigation("sites");
-
-                    b.Navigation("startDataBase");
                 });
 
-            modelBuilder.Entity("server.Model.Interests", b =>
+            modelBuilder.Entity("Server.Model.Interests", b =>
                 {
                     b.Navigation("sites");
-
-                    b.Navigation("startDataBases");
                 });
 
-            modelBuilder.Entity("server.Model.Ltinerary", b =>
+            modelBuilder.Entity("Server.Model.Ltinerary", b =>
                 {
                     b.Navigation("detailsOfLtinerary");
                 });
 
-            modelBuilder.Entity("server.Model.Sites", b =>
+            modelBuilder.Entity("Server.Model.Sites", b =>
                 {
                     b.Navigation("detailsOfLtinerary");
                 });
 
-            modelBuilder.Entity("server.Model.Types", b =>
-                {
-                    b.Navigation("startDataBase");
-                });
-
-            modelBuilder.Entity("server.Model.Users", b =>
+            modelBuilder.Entity("Server.Model.Users", b =>
                 {
                     b.Navigation("ltinerary");
-
-                    b.Navigation("startDataBase");
                 });
 #pragma warning restore 612, 618
         }

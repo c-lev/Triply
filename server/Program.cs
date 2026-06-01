@@ -1,65 +1,92 @@
 
 
-using server.Data;
-
+using Server.Data;
 using Microsoft.EntityFrameworkCore;
-
-
 var builder = WebApplication.CreateBuilder(args);
+
+Console.WriteLine("PROGRAM START");
 builder.Services.AddDbContext<AllTables>(options=>
 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
-
 builder.Services.AddControllers();
-
 builder.Services.AddEndpointsApiExplorer();
-// builder.Services.AssSwaggerGen();
-
-
-
-
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+builder.Services.AddSwaggerGen();
 builder.Services.AddOpenApi();
+
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    Console.WriteLine("'server is up'");
+    var dbContext = scope.ServiceProvider.GetRequiredService<AllTables>();
+
+    dbContext.Database.Migrate();
+}
+
+
+
+
+// // connection string שלך
+// var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+
+// // רישום ה־DbContext
+// builder.Services.AddDbContext<AllTables>(options =>
+//     options.UseSqlServer(connectionString));
+
+// // שאר השירותים
+// builder.Services.AddControllers();
+
+
+
+
+
 
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
-    // app.UseSwagger();
-    // app.UseSwaggerUI();
+    app.UseSwagger();
+    app.UseSwaggerUI();
+    app.UseSwaggerUI(c=>
+    {
+        c.SwaggerEndpoint("/swagger/v1/swagger.json", "Music API V1");
+        c.RoutePrefix = string.Empty; 
+    });
 }
 
-app.UseHttpsRedirection();
-
+// app.UseHttpsRedirection();//ruturn to healeted
+app.UseAuthentication();
 app.UseAuthorization();
 
 // חשוב גם זה בדרך כלל בפרויקטים אמיתיים
 app.MapControllers();
-
-var summaries = new[]
+using (var scope = app.Services.CreateScope())
 {
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
+    try{
+    var context = scope.ServiceProvider.GetRequiredService<AllTables>();
+    var seeder1 = new EreaSeeder(context);
+    var seeder2 = new InterestsSeeder(context);
+    var seeder3 = new TypeSeeder(context);
 
-app.MapGet("/weatherforecast", () =>
-{
-    var forecast =  Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-    return forecast;
-})
-.WithName("GetWeatherForecast");
+    string filePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "data","text", "erea.csv");
+    await seeder1.SeedFromCsv(filePath);
+
+    filePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "data","text", "interests.csv");
+    await seeder2.SeedFromCsv(filePath);
+
+    filePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "data","text", "type.csv");
+    await seeder3.SeedFromCsv(filePath);
+    }
+    catch(Exception ex)
+    {
+        Console.WriteLine(ex.Message);
+    }
+}
+
+
+
+
+
+
 
 app.Run();
-
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}

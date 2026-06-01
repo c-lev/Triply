@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace server.Migrations
 {
     /// <inheritdoc />
-    public partial class UpdateClass : Migration
+    public partial class @new : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -110,49 +110,6 @@ namespace server.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "startDataBases",
-                columns: table => new
-                {
-                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    DateTime = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    TripDuration = table.Column<int>(type: "int", nullable: false),
-                    X = table.Column<int>(type: "int", nullable: false),
-                    Y = table.Column<int>(type: "int", nullable: false),
-                    UserId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    AreaId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    TypeId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    InterestsId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_startDataBases", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_startDataBases_ereas_AreaId",
-                        column: x => x.AreaId,
-                        principalTable: "ereas",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "FK_startDataBases_interests_InterestsId",
-                        column: x => x.InterestsId,
-                        principalTable: "interests",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "FK_startDataBases_types_TypeId",
-                        column: x => x.TypeId,
-                        principalTable: "types",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "FK_startDataBases_users_UserId",
-                        column: x => x.UserId,
-                        principalTable: "users",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
-                });
-
-            migrationBuilder.CreateTable(
                 name: "detailsOfLtineraries",
                 columns: table => new
                 {
@@ -203,26 +160,6 @@ namespace server.Migrations
                 name: "IX_sites_InterestsId",
                 table: "sites",
                 column: "InterestsId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_startDataBases_AreaId",
-                table: "startDataBases",
-                column: "AreaId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_startDataBases_InterestsId",
-                table: "startDataBases",
-                column: "InterestsId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_startDataBases_TypeId",
-                table: "startDataBases",
-                column: "TypeId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_startDataBases_UserId",
-                table: "startDataBases",
-                column: "UserId");
         }
 
         /// <inheritdoc />
@@ -232,16 +169,13 @@ namespace server.Migrations
                 name: "detailsOfLtineraries");
 
             migrationBuilder.DropTable(
-                name: "startDataBases");
+                name: "types");
 
             migrationBuilder.DropTable(
                 name: "ltineraries");
 
             migrationBuilder.DropTable(
                 name: "sites");
-
-            migrationBuilder.DropTable(
-                name: "types");
 
             migrationBuilder.DropTable(
                 name: "users");

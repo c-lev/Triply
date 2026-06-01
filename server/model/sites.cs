@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 // using System.Collections.Generic;
 // using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-namespace server.Model
+namespace Server.Model
 {
    public  class Sites
     {
@@ -19,5 +19,14 @@ namespace server.Model
         public Erea Ereas{get;set;}
         public List<DetailsOfLtinerary> detailsOfLtinerary{get;set;}
 
+    }
+
+     public  class SitesDTO
+    {
+        public string SiteName{get;set;}
+        public int X{get;set;}
+        public int Y{get;set;}
+        public Guid InterestsId{get;set;}
+        public Guid EreaId{get;set;}
     }
 }

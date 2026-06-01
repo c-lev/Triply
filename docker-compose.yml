@@ -1,0 +1,38 @@
+version: '3.9'
+
+services:
+  api:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+
+    container_name: server-api
+
+    ports:
+      - "5010:5010"
+
+    environment:
+      ASPNETCORE_URLS: "http://0.0.0.0:5010"
+      ASPNETCORE_ENVIRONMENT: "Development"
+
+      ConnectionStrings__DefaultConnection: "Server=sqlserver;Database=First_ProjectDB0;User Id=SA;Password=Mc408105302;TrustServerCertificate=True"
+
+    depends_on:
+      - sqlserver
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver
+
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "Mc408105302"
+
+    ports:
+      - "1434:1433"
+
+    volumes:
+      - sql_data:/var/opt/mssql
+
+volumes:
+  sql_data:
