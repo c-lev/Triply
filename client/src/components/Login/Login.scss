@@ -1,0 +1,443 @@
+// html,
+// body,
+// #root {
+//   height: 100%;
+//   margin: 0;
+//   padding: 0;
+//   font-family: "Segoe UI", sans-serif;
+// }
+
+// body {
+//   background: #f6f8fb;
+// }
+
+// .login-container {
+//   // min-height: 100vh;
+//   display: flex;
+//   flex-direction: column;
+//   justify-content: center;
+//   align-items: center;
+
+//   gap: 12px;
+//   padding: 20px;
+// }
+
+// .login-container h2 {
+//   margin-bottom: 10px;
+//   color: #0f766e;
+// }
+
+// .login-container input {
+//   width: 320px;
+//   height: 50px;
+
+//   padding: 0 12px;
+
+//   border-radius: 12px;
+//   border: 1px solid #dbe3ea;
+
+//   outline: none;
+
+//   font-size: 1rem;
+// }
+
+// .login-container input:focus {
+//   border-color: #14b8a6;
+//   box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.15);
+// }
+
+// /* שגיאה */
+// .error-text {
+//   width: 320px;
+//   font-size: 0.85rem;
+//   color: #ef4444;
+//   margin-top: -6px;
+// }
+
+// /* כפתורים */
+// .login-container button {
+//   width: 320px;
+//   height: 50px;
+
+//   border: none;
+//   border-radius: 12px;
+
+//   font-weight: 600;
+//   cursor: pointer;
+
+//   transition: 0.2s ease;
+// }
+
+// /* התחבר */
+// .login-container button:not(.google-btn) {
+//   background: #14b8a6;
+//   color: white;
+// }
+
+// .login-container button:not(.google-btn):hover {
+//   background: #0f766e;
+// }
+
+// /* disabled */
+// .login-container button:disabled {
+//   background: #cbd5e1;
+//   color: #64748b;
+//   cursor: not-allowed;
+// }
+
+// /* גוגל */
+// .google-btn {
+//   background: white;
+//   border: 1px solid #dbe3ea;
+
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   gap: 8px;
+// }
+
+// .google-btn img {
+//   width: 16px;
+//   height: 16px;
+// }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// html,
+// body,
+// #root {
+//   height: 100%;
+//   margin: 0;
+//   padding: 0;
+//   font-family: "Segoe UI", sans-serif;
+// }
+
+// body {
+//   background: #f6f8fb;
+// }
+
+// .login-container {
+//   // min-height: 100vh;
+//   display: flex;
+//   flex-direction: column;
+//   justify-content: center;
+//   align-items: center;
+
+//   gap: 12px;
+//   padding: 20px;
+// }
+
+// .login-container h2 {
+//   margin-bottom: 10px;
+//   color: #0f766e;
+// }
+
+// .login-container input {
+//   width: 320px;
+//   height: 50px;
+
+//   padding: 0 12px;
+
+//   border-radius: 12px;
+//   border: 1px solid #dbe3ea;
+
+//   outline: none;
+
+//   font-size: 1rem;
+// }
+
+// .login-container input:focus {
+//   border-color: #14b8a6;
+//   box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.15);
+// }
+
+// /* שגיאה */
+// .error-text {
+//   width: 320px;
+//   font-size: 0.85rem;
+//   color: #ef4444;
+//   margin-top: -6px;
+// }
+
+// /* כפתורים */
+// .login-container button {
+//   width: 320px;
+//   height: 50px;
+
+//   border: none;
+//   border-radius: 12px;
+
+//   font-weight: 600;
+//   cursor: pointer;
+
+//   transition: 0.2s ease;
+// }
+
+// /* התחבר */
+// .login-container button:not(.google-btn) {
+//   background: #14b8a6;
+//   color: white;
+// }
+
+// .login-container button:not(.google-btn):hover {
+//   background: #0f766e;
+// }
+
+// /* disabled */
+// .login-container button:disabled {
+//   background: #cbd5e1;
+//   color: #64748b;
+//   cursor: not-allowed;
+// }
+
+// /* גוגל */
+// .google-btn {
+//   background: white;
+//   border: 1px solid #dbe3ea;
+
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   gap: 8px;
+// }
+
+// .google-btn img {
+//   width: 16px;
+//   height: 16px;
+// }
+
+
+// .subtitle {
+//   text-align: center;
+//   color: #6b7280;
+//   margin-top: -10px;
+//   margin-bottom: 10px;
+//   font-size: 15px;
+// }
+
+
+
+
+
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: hsl(180, 100%, 100%);
+}
+
+/* קונטיינר */
+.login-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  gap: 14px;
+
+  padding: 32px;
+
+  min-height: 100vh;
+}
+
+/* כרטיס */
+.login-container::before {
+  content: "";
+
+  position: absolute;
+
+  width: 420px;
+  height: 520px;
+
+  background: #ffffff;
+
+  border-radius: 24px;
+
+  box-shadow: 0 12px 35px rgba(15, 118, 110, 0.12);
+
+  z-index: -1;
+}
+
+/* כותרת */
+.login-container h2 {
+  margin-bottom: 4px;
+
+  color: #0766a5;
+
+  font-size: 32px;
+
+  font-weight: 700;
+}
+
+.subtitle {
+  text-align: center;
+
+  color: #374151;
+
+  margin-top: -6px;
+
+  margin-bottom: 18px;
+
+  font-size: 15px;
+}
+
+/* inputs */
+.login-container input {
+  width: 320px;
+
+  height: 52px;
+
+  padding: 0 14px;
+
+  border-radius: 14px;
+// מסגרת 
+  border: 1px solid #0766a5;
+
+  // background: #ffffff;
+
+  color: #374151;
+
+  outline: none;
+
+  font-size: 16px;
+
+  transition: 0.2s ease;
+}
+
+.login-container input:focus {
+  border-color: #0766a5;
+
+  box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.15);
+}
+
+/* placeholder */
+.login-container input::placeholder {
+  color: #000000;
+}
+
+/* שגיאה */
+.error-text {
+  width: 320px;
+
+  font-size: 0.85rem;
+
+  color: #ef4444;
+
+  margin-top: -6px;
+}
+
+/* כפתורים */
+.login-container button {
+  width: 320px;
+
+  height: 52px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+
+  font-size: 16px;
+}
+
+/* התחבר */
+.login-container button:not(.google-btn) {
+  background: #0766a5;
+
+
+  color: rgb(255, 255, 255);
+}
+
+.login-container button:not(.google-btn):hover {
+  background: #0766a5;
+
+  transform: translateY(-2px);
+}
+
+/* disabled */
+.login-container button:disabled {
+  background: #cbd5e1;
+
+  color: #64748b;
+
+  cursor: not-allowed;
+}
+
+/* גוגל */
+.google-btn {
+  background: #ffffff;
+
+  border: 1px solid rgba(15, 118, 110, 0.12);
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 8px;
+
+  color: #0766a5;
+}
+
+.google-btn:hover {
+  background: #f8ffff;
+}
+
+.google-btn img {
+  width: 18px;
+  height: 18px;
+}
+
+/* ברוכים הבאים */
+.login-container h2 {
+
+  font-size: 34px;
+
+  font-weight: 800;
+}
+
+.container .form-card {
+  width: 100%;
+  max-width: 520px;
+
+
+//מסגרת דקיקה מסביב
+  border: 1px solid #0766a5;
+
+  // border-radius: 18px;
+
+  padding: 28px;
+
+  // backdrop-filter: blur(16px);
+
+  // color: #ffffff;
+  // background: #0766a5;//רקע ריבוע גדול
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}

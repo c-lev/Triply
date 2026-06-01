@@ -1,11 +1,11 @@
 {
-  "name": "claint_first_project",
+  "name": "first_project",
   "version": "1.0.0",
   "description": "Design the client side of the project",
   "main": "index.js",
   "scripts": {
-    "test": "jest"
-    
+    "start": "npx ts-node src/index.ts",
+    "dev": "nodemon --watch 'src/**/*.ts' --exec 'npx ts-node' src/index.ts"
   },
   "repository": {
     "type": "git",
@@ -16,5 +16,17 @@
   "bugs": {
     "url": "https://github.com/HLando/First_Project/issues"
   },
-  "homepage": "https://github.com/HLando/First_Project#readme"
+  "homepage": "https://github.com/HLando/First_Project#readme",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "mongoose": "^9.6.2",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
 }
