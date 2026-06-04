@@ -18,8 +18,8 @@ public class UserController : ControllerBase
         {
             Id = Guid.NewGuid(),
             Name = user.Name,
-            Phone = user.Phone,
-            Email = user.Email
+            PhoneOrEmail = user.PhoneOrEmail,
+           
         };
         _context.users.Add(userEntity);
         await _context.SaveChangesAsync();
@@ -31,7 +31,7 @@ public class UserController : ControllerBase
     [HttpGet("{name},{PhoneOrEmail}")]
     public async Task<ActionResult<Users>> GetUser(string name, string PhoneOrEmail)
     {
-        var user = await _context.users.FirstOrDefaultAsync(u => u.Name == name && (u.Email == PhoneOrEmail || u.Phone == PhoneOrEmail));
+        var user = await _context.users.FirstOrDefaultAsync(u => u.Name == name && u.PhoneOrEmail == PhoneOrEmail );
         if (user == null) return NotFound();
         return user;
     }
