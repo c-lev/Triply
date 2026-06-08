@@ -56,6 +56,23 @@ services:
     depends_on:
       - api
 
+
+
+  middleware:
+    build:
+      context: ./middleware 
+      dockerfile: Dockerfile
+    container_name: middleware # הנתיב לתיקיית ה-Node שלך
+    ports:
+      - "3000:3000"          # הפורט שבו השרת יאזין
+    volumes:
+      - ./middleware:/app    # מיפוי הקבצים מהמערכת לקונטיינר
+      - /app/node_modules    # למנוע החלפה של node_modules
+    depends_on:
+      - api        # שם השירות של ה-ASP.NET שלך
+
+
+
 volumes:
   sql_data:
 

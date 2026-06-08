@@ -37,14 +37,14 @@ public class LtineraryController : ControllerBase
     }
 
     // DELETE - מחיקת מסלול לפי מזהה
-    [HttpDelete("{id}")]
-    public async Task<IActionResult> DeleteItinerary(Guid id)
-    {
-        var ltineraries = await _context.ltineraries.FindAsync(id);
-        Console.WriteLine($"itinerary:{ltineraries}  id:{id} ");
-        if (ltineraries == null) return NotFound();
-        _context.ltineraries.Remove(ltineraries);
-        await _context.SaveChangesAsync();
-        return NoContent();
-    }
+    // [HttpDelete("{id}")]
+    // public async Task<IActionResult> DeleteItinerary(Guid id)
+    // {
+    //     var ltineraries = await _context.ltineraries.FindAsync(id);
+    //     Console.WriteLine($"itinerary:{ltineraries}  id:{id} ");
+    //     if (ltineraries == null) return NotFound();
+    //     _context.ltineraries.Remove(ltineraries);
+    //     await _context.SaveChangesAsync();
+    //     return NoContent();
+    // }
 }
