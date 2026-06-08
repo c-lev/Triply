@@ -1,19 +1,22 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useTrip } from '../TripContext/TripContext';
-// import './Step2.scss';
+import { useSelector, useDispatch } from 'react-redux';
+import { RootState } from '../../redux/store';
+
+import { setStepTwoData } from '../../redux/slices/stepTwoSlice';
 import '../Step1/Step1.scss';
 
 const Step2: React.FC = () => {
-  const { data, setData } = useTrip();
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
-  const [region, setRegion] = useState(data.region);
-  const [duration, setDuration] = useState(data.duration);
-  const [location, setLocation] = useState(data.location);
+  // מחברים את ה-state של Redux
+  const { region, duration, startLocation } = useSelector(
+    (state: RootState) => state.stepTwo
+  );
 
   const handleNext = () => {
-    setData({ region, duration, location });
+    dispatch(setStepTwoData({ region, duration, startLocation }));
     navigate('/summary');
   };
 
@@ -21,80 +24,74 @@ const Step2: React.FC = () => {
     navigate('/step1');
   };
 
+  const handleRegionChange = (value: string) => {
+    dispatch(setStepTwoData({ region: value, duration, startLocation }));
+  };
 
-return (
-  <div className="step2-container">
+  const handleDurationChange = (value: number) => {
+    dispatch(setStepTwoData({ region, duration: value, startLocation }));
+  };
 
-    <div className="step-card">
+  const handleLocationChange = (value: string) => {
+    dispatch(setStepTwoData({ region, duration, startLocation: value }));
+  };
 
-      <div className="step-header">
-        <div>
-          <h2>אזור ומיקום</h2>
-          <p>בחרו אזור, זמן ומיקום יציאה</p>
+  return (
+    <div className="step2-container">
+      <div className="step-card">
+        <div className="step-header">
+          <div>
+            <h2>אזור ומיקום</h2>
+            <p>בחרו אזור, זמן ומיקום יציאה</p>
+          </div>
+        </div>
+
+        <div className="input-group">
+          <label>אזור</label>
+          <select
+            value={region}
+            onChange={e => handleRegionChange(e.target.value)}
+          >
+            <option value="">בחר אזור</option>
+            <option value="צפון">צפון</option>
+            <option value="נגב">נגב</option>
+            <option value="ירושלים">ירושלים</option>
+            <option value="מרכז">מרכז</option>
+            <option value="חיפה">חיפה</option>
+            <option value="שפלה">שפלה</option>
+          </select>
+        </div>
+
+        <div className="input-group">
+          <label>אורך זמן</label>
+          <input
+            type="number"
+            placeholder="אורך זמן בשעות"
+            value={duration}
+            onChange={e => handleDurationChange(Number(e.target.value))}
+          />
+        </div>
+
+        <div className="input-group">
+          <label>מיקום יציאה</label>
+          <input
+            type="text"
+            placeholder="מיקום יציאה"
+            value={startLocation}
+            onChange={e => handleLocationChange(e.target.value)}
+          />
+        </div>
+
+        <div className="buttons">
+          <button onClick={handlePrev}>הקודם</button>
+          <button onClick={handleNext}>הבא</button>
         </div>
       </div>
-
-      <div className="input-group">
-        <label>אזור</label>
-
-        <select
-          value={region}
-          onChange={e => setRegion(e.target.value)}
-        >
-          <option value="">בחר אזור</option>
-          <option value="צפון">צפון</option>
-          <option value="נגב">נגב</option>
-          <option value="ירושלים">ירושלים</option>
-          <option value="מרכז">מרכז</option>
-          <option value="חיפה">חיפה</option>
-          <option value="שפלה">שפלה</option>
-        </select>
-      </div>
-
-      <div className="input-group">
-        <label>אורך זמן</label>
-
-        <input
-          type="number"
-          placeholder="אורך זמן בשעות"
-          value={duration}
-          onChange={e => setDuration(e.target.value)}
-        />
-      </div>
-
-      <div className="input-group">
-        <label>מיקום יציאה</label>
-
-        <input
-          type="text"
-          placeholder="מיקום יציאה"
-          value={location}
-          onChange={e => setLocation(e.target.value)}
-        />
-      </div>
-
-      <div className="buttons">
-        <button onClick={handlePrev}>
-          הקודם
-        </button>
-
-        <button onClick={handleNext}>
-          הבא
-        </button>
-      </div>
-
     </div>
-
-  </div>
-);
-
+  );
 };
 
 export default Step2;
-
-
-
-
 
 
 

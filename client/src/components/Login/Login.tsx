@@ -119,20 +119,24 @@ const Login: React.FC = () => {
 
   const isValid = username.trim().length > 0 && (isEmail(phoneOrEmail) || isPhone(phoneOrEmail));
 
-  const handleLogin = () => {
-    if (!isValid) return;
+  const handleLogin = async () => {
+  if (!isValid) return;
 
-    // שולח ל-Redux את שם המשתמש
-    dispatch(setUser(username));
+  try {
+    // שליחה ל-Redux
+    dispatch(setUser({ 
+      username, 
+      phoneOrEmail 
+    }));
 
-    // נווט לשלב הבא
+    // שמירת מידע מקומי אם רוצים
+
+    // ניווט לדף הבא
     navigate('/step1');
-  };
-
-  const handleGoogleLogin = () => {
-    console.log('Google login clicked');
-  };
-
+  } catch (error) {
+    console.error('Login error:', error);
+  }
+};
   return (
     <div className="login-container">
       <h2>ברוכים הבאים</h2>
@@ -164,7 +168,7 @@ const Login: React.FC = () => {
         התחבר
       </button>
 
-      <button className="google-btn" onClick={handleGoogleLogin}>
+      <button className="google-btn" onClick={handleLogin}>
         <img
           src="https://developers.google.com/identity/images/g-logo.png"
           alt="Google"
