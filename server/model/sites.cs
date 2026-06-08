@@ -18,6 +18,9 @@ namespace Server.Model
         [ForeignKey("EreaId")]
         public Erea Ereas{get;set;}
         public List<DetailsOfLtinerary> detailsOfLtinerary{get;set;}
+        public bool enabled{get;set;} = true;
+        public DateTime dateNoEnabked{get;set;}
+        public string descriptionNoEnabked{get;set;}
 
     }
 

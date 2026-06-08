@@ -36,8 +36,10 @@ namespace TravelAPI.Controllers
         // GET - כל האתרים
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Sites>>> GetSites()
-        {
-            return await _context.sites.ToListAsync();
+        {    
+            var sites = await _context.sites
+            .Where(s => s.enabled).ToListAsync();
+            return sites;
         }
 
         // GET - אתר לפי מזהה
@@ -45,8 +47,9 @@ namespace TravelAPI.Controllers
         public async Task<ActionResult<Sites>> GetSite(Guid id)
         {
             var site = await _context.sites.FindAsync(id);
+            if (!site.enabled){site = null;}
             if (site == null) return NotFound();
-            return site;
+            return Ok(site);
         }
 
         //  GET - אתר לפי מזהה
@@ -54,28 +57,26 @@ namespace TravelAPI.Controllers
        
         public async Task<ActionResult<List<Sites>>> GetSiteOfArea(Guid idArea)
         {
-            // קבלת כל האתרים ששייכים לאזור הנתון
             var sites = await _context.sites
-                .Where(s => s.EreaId == idArea)
+                .Where(s => s.EreaId == idArea && s.enabled)
                 .ToListAsync();
-
-            // אם אין אתרים מתאימים, מחזירים NotFound
             if (sites == null || sites.Count == 0)
                 return NotFound();
-
-            // אחרת, מחזירים את רשימת האתרים
             return Ok(sites);
         }
 
         // DELETE - מחיקת אתר
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteSite(Guid id)
+        [HttpPut("{id}/{description}")]
+        public async Task<IActionResult> DeleteSite(Guid id,string description)
         {
             var site = await _context.sites.FindAsync(id);
+            if (!site.enabled){site = null;}
             if (site == null) return NotFound();
-            _context.sites.Remove(site);
+            site.descriptionNoEnabked = description;
+            site.dateNoEnabked = DateTime.Today;
+            site.enabled = false;
             await _context.SaveChangesAsync();
-            return NoContent();
+            return Ok(site);
         }
     }
 }
