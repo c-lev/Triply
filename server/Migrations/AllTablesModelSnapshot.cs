@@ -120,6 +120,16 @@ namespace server.Migrations
                     b.Property<int>("Y")
                         .HasColumnType("int");
 
+                    b.Property<DateTime>("dateNoEnabked")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("descriptionNoEnabked")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("enabled")
+                        .HasColumnType("bit");
+
                     b.HasKey("Id");
 
                     b.HasIndex("EreaId");

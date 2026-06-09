@@ -99,7 +99,7 @@ const Login: React.FC = () => {
         התחבר
       </button>
 
-      <button className="google-btn" onClick={handleGoogleLogin}>
+      <button className="google-btn" onClick={handleLogin}>
         <img
           src="https://developers.google.com/identity/images/g-logo.png"
           alt="Google"
