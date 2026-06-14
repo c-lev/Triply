@@ -22,7 +22,7 @@ const Login: React.FC = () => {
   const isPhone = (value: string) => /^[0-9]{9,10}$/.test(value);
 
   const isValid = username.trim().length > 0 && (isEmail(phoneOrEmail) || isPhone(phoneOrEmail));
-
+const PORT_MIDDLEWARE = import.meta.env.VITE_MIDDLEWARE;
  const handleLogin = async () => {
   console.log("handleLogin clicked");
   if (!isValid) return;
@@ -32,36 +32,15 @@ const Login: React.FC = () => {
 
     // בקשה ראשונה לשרת הביניים
     const response = await axios.get(
-      `http://localhost:3000/api/User/${encodeURIComponent(username)}/${encodeURIComponent(phoneOrEmail)}`
+      `${PORT_MIDDLEWARE}/api/User/${encodeURIComponent(username)}/${encodeURIComponent(phoneOrEmail)}`
     );
 
-    console.log("User found:", response.data);
+    console .log("User found:", response.data);
 
     dispatch(setUser(username));
     navigate("/step1");
   } catch (error: any) {
-    if (error.response?.status === 404) {
-      console.log("User not found - sending POST to create");
-
-      try {
-        const postResponse = await axios.post(
-          "http://localhost:3000/api/Users",
-          {
-            Name: username,
-            PhoneOrEmail: phoneOrEmail,
-          }
-        );
-
-        console.log("User created:", postResponse.data);
-
-        dispatch(setUser(username));
-        navigate("/step1");
-      } catch (postError: any) {
-        console.error("POST failed:", postError);
-      }
-    } else {
       console.error("GET failed with other error:", error);
-    }
   }};
 
   const handleGoogleLogin = () => {
@@ -91,7 +70,7 @@ const Login: React.FC = () => {
 
       {touched && !isValid && (
         <div className="error-text">
-          יש למלא שם משתמש וטלפון או אימייל תקינים
+          יש למלא טלפון או אימייל תקינים
         </div>
       )}
 

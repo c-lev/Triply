@@ -5,14 +5,46 @@
 //     { "path": "./tsconfig.node.json" }
 //   ]
 // }
+
+
+
+
+
+
+
+// {
+//   "compilerOptions": {
+//     "jsx": "react",
+//     "target": "ES2020",
+//     "module": "commonjs",
+//     "strict": true,
+//     "esModuleInterop": true,
+//     "skipLibCheck": true,
+//     "forceConsistentCasingInFileNames": true
+//   }
+// }
+
+
+
+
+
+
+
+
+
+
 {
   "compilerOptions": {
-    "jsx": "react",
+    "jsx": "react-jsx",
     "target": "ES2020",
-    "module": "commonjs",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true
+    "forceConsistentCasingInFileNames": true,
+
+    "types": ["vite/client"]
   }
 }

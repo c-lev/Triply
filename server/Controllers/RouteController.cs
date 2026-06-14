@@ -26,6 +26,9 @@ namespace TravelAPI.Controllers
                 Y = site.Y,
                 InterestsId = site.InterestsId,
                 EreaId = site.EreaId,
+                stayTime = site.stayTime,
+                openingHours = site.openingHours,
+                closingTime = site.closingTime
             };
             _context.sites.Add(siteEntity);
             await _context.SaveChangesAsync();

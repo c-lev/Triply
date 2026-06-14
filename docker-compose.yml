@@ -9,10 +9,8 @@ services:
     ports:
       - "5010:5010"
 
-    environment:
-      ASPNETCORE_URLS: "http://0.0.0.0:5010"
-      ASPNETCORE_ENVIRONMENT: "Development"
-      ConnectionStrings__DefaultConnection: "Server=sqlserver;Database=First_ProjectDB0;User Id=SA;Password=Mc408105302;TrustServerCertificate=True"
+    env_file:
+      - /server/.env
 
     depends_on:
       - sqlserver
@@ -46,8 +44,10 @@ services:
       - /app/node_modules # משאיר את ההתקנות של npm בתוך הקונטיינר
 
     command: npm run dev -- --host 0.0.0.0
-    environment:
-      CHOKIDAR_USEPOLLING: "true"
+    env_file:
+      - /client/.env
+
+    
 
     depends_on:
       - api
@@ -65,7 +65,10 @@ services:
       - ./middleware:/app    # מיפוי הקבצים מהמערכת לקונטיינר
       - /app/node_modules    # למנוע החלפה של node_modules
     depends_on:
-      - api        # שם השירות של ה-ASP.NET שלך
+      - api    
+    env_file:
+      - /middleware/.env
+   
 
 
 

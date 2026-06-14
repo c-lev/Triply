@@ -53,5 +53,9 @@ CodeCoverage/
 TestResult.xml
 nunit-*.xml
 
-
+/middleware/node_modules
 /node_modules
+
+/server/.env
+/middleware/.env
+/client/.env

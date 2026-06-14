@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 // using System.Collections.Generic;
 // using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.Identity.Client;
 namespace Server.Model
 {
    public  class Sites
@@ -21,6 +22,10 @@ namespace Server.Model
         public bool enabled{get;set;} = true;
         public DateTime dateNoEnabked{get;set;}
         public string descriptionNoEnabked{get;set;}
+        public int stayTime{get;set;}
+        public int openingHours{get;set;}
+        public int closingTime{get;set;}
+
 
     }
 
@@ -31,5 +36,8 @@ namespace Server.Model
         public int Y{get;set;}
         public Guid InterestsId{get;set;}
         public Guid EreaId{get;set;}
+        public int stayTime{get;set;}
+        public int openingHours{get;set;}
+        public int closingTime{get;set;}
     }
 }

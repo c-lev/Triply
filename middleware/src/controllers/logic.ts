@@ -1,0 +1,1 @@
+function logic(id: string,area: number,date: Date,)

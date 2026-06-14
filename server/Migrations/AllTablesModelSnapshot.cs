@@ -120,6 +120,9 @@ namespace server.Migrations
                     b.Property<int>("Y")
                         .HasColumnType("int");
 
+                    b.Property<int>("closingTime")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("dateNoEnabked")
                         .HasColumnType("datetime2");
 
@@ -129,6 +132,12 @@ namespace server.Migrations
 
                     b.Property<bool>("enabled")
                         .HasColumnType("bit");
+
+                    b.Property<int>("openingHours")
+                        .HasColumnType("int");
+
+                    b.Property<int>("stayTime")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 

@@ -8,7 +8,8 @@
     "esModuleInterop": true,
     "skipLibCheck": true,       // עוזר לדלג על שגיאות של type definitions שלא קיימים
     "forceConsistentCasingInFileNames": true,
-    "outDir": "./dist"
+    "outDir": "./dist",
+    "types": ["node"]
   },
   "include": ["src/**/*"]
 }

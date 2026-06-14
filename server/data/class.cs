@@ -4,8 +4,10 @@ using Server.Model;
 namespace Server.Data
 {
 
+
      public class AllTables : DbContext
      {
+          
           public DbSet<DetailsOfLtinerary> detailsOfLtineraries { get; set; }
           public DbSet<Erea> ereas { get; set; }
           public DbSet<Interests> interests { get; set; }
@@ -21,7 +23,9 @@ namespace Server.Data
           }
           protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
           {
-               optionsBuilder.UseSqlServer("Server=sqlserver, 1433;Database=First_ProjectDB0;User Id=SA;Password=Mc408105302;MultipleActiveResultSets=true;TrustServerCertificate=True;"); // שנה את ה-connection string לפי הצורך
+               // var builder = WebApplication.CreateBuilder(args);
+               var value = Environment.GetEnvironmentVariable("ConnectionStrings__DefaultConnection");
+               optionsBuilder.UseSqlServer(value); // שנה את ה-connection string לפי הצורך
           }
 
           protected override void OnModelCreating(ModelBuilder modelBuilder)

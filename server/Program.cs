@@ -12,7 +12,22 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddOpenApi();
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("ClientPolicy",
+        policy =>
+        {
+            policy
+                .WithOrigins("http://localhost:5173") // ❌ כאן צריך לשים את הכתובת של ה-Frontend שלך
+                .AllowAnyHeader()
+                .AllowAnyMethod();
+        });
+});
+
+
 var app = builder.Build();
+
+
 
 using (var scope = app.Services.CreateScope())
 {
@@ -21,25 +36,6 @@ using (var scope = app.Services.CreateScope())
 
     dbContext.Database.Migrate();
 }
-
-
-
-
-// // connection string שלך
-// var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-
-// // רישום ה־DbContext
-// builder.Services.AddDbContext<AllTables>(options =>
-//     options.UseSqlServer(connectionString));
-
-// // שאר השירותים
-// builder.Services.AddControllers();
-
-
-
-
-
-
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -57,6 +53,9 @@ if (app.Environment.IsDevelopment())
 // app.UseHttpsRedirection();//ruturn to healeted
 app.UseAuthentication();
 app.UseAuthorization();
+
+app.UseCors("ClientPolicy");
+
 
 // חשוב גם זה בדרך כלל בפרויקטים אמיתיים
 app.MapControllers();
