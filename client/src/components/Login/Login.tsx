@@ -1,15 +1,10 @@
-
-
-
-
-
-
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { setUser } from '../../redux/slices/userSlice';
 import './Login.scss';
 import axios from "axios";
+
 const Login: React.FC = () => {
   const [username, setUsername] = useState('');
   const [phoneOrEmail, setPhoneOrEmail] = useState('');
@@ -21,30 +16,33 @@ const Login: React.FC = () => {
   const isEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
   const isPhone = (value: string) => /^[0-9]{9,10}$/.test(value);
 
-  const isValid = username.trim().length > 0 && (isEmail(phoneOrEmail) || isPhone(phoneOrEmail));
-const PORT_MIDDLEWARE = import.meta.env.VITE_MIDDLEWARE;
- const handleLogin = async () => {
-  console.log("handleLogin clicked");
-  if (!isValid) return;
+  const isValid =
+    username.trim().length > 0 &&
+    (isEmail(phoneOrEmail) || isPhone(phoneOrEmail));
 
-  try {
-    console.log("Login clicked - trying GET");
+  const PORT_MIDDLEWARE = import.meta.env.VITE_MIDDLEWARE;
 
-    // בקשה ראשונה לשרת הביניים
-    const response = await axios.get(
-      `${PORT_MIDDLEWARE}/api/User/${encodeURIComponent(username)}/${encodeURIComponent(phoneOrEmail)}`
-    );
+  const handleLogin = async () => {
+    console.log("handleLogin clicked");
+    if (!isValid) return;
 
-    console .log("User found:", response.data);
+    try {
+      const response = await axios.get(
+        `${PORT_MIDDLEWARE}/api/User/${encodeURIComponent(username)}/${encodeURIComponent(phoneOrEmail)}`
+      );
 
-    dispatch(setUser(username));
-    navigate("/step1");
-  } catch (error: any) {
+      console.log("User found:", response.data);
+
+      dispatch(setUser({
+        username,
+        phoneOrEmail
+      }));
+
+      navigate("/step1");
+
+    } catch (error: any) {
       console.error("GET failed with other error:", error);
-  }};
-
-  const handleGoogleLogin = () => {
-    console.log('Google login clicked');
+    }
   };
 
   return (
@@ -52,21 +50,27 @@ const PORT_MIDDLEWARE = import.meta.env.VITE_MIDDLEWARE;
       <h2>ברוכים הבאים</h2>
       <p className="subtitle">התחברו כדי להמשיך למערכת</p>
 
-      <input
-        type="text"
-        placeholder="שם משתמש"
-        value={username}
-        onChange={(e) => setUsername(e.target.value)}
-        onBlur={() => setTouched(true)}
-      />
+      {/* שם משתמש */}
+      <div className={`input-box ${username ? "filled" : ""}`}>
+        <label className="floating-label">שם משתמש</label>
+        <input
+          type="text"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          onBlur={() => setTouched(true)}
+        />
+      </div>
 
-      <input
-        type="text"
-        placeholder="טלפון או אימייל"
-        value={phoneOrEmail}
-        onChange={(e) => setPhoneOrEmail(e.target.value)}
-        onBlur={() => setTouched(true)}
-      />
+      {/* טלפון / אימייל */}
+      <div className={`input-box ${phoneOrEmail ? "filled" : ""}`}>
+        <label className="floating-label">טלפון או אימייל</label>
+        <input
+          type="text"
+          value={phoneOrEmail}
+          onChange={(e) => setPhoneOrEmail(e.target.value)}
+          onBlur={() => setTouched(true)}
+        />
+      </div>
 
       {touched && !isValid && (
         <div className="error-text">
@@ -79,10 +83,6 @@ const PORT_MIDDLEWARE = import.meta.env.VITE_MIDDLEWARE;
       </button>
 
       <button className="google-btn" onClick={handleLogin}>
-        <img
-          src="https://developers.google.com/identity/images/g-logo.png"
-          alt="Google"
-        />
         התחברות עם Google
       </button>
     </div>
@@ -90,4 +90,3 @@ const PORT_MIDDLEWARE = import.meta.env.VITE_MIDDLEWARE;
 };
 
 export default Login;
-
