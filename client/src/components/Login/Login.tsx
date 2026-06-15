@@ -4,12 +4,13 @@ import { useDispatch } from 'react-redux';
 import { setUser } from '../../redux/slices/userSlice';
 import './Login.scss';
 import axios from "axios";
+import { getErrorMessage } from "../../utils/getErrorMessage";
 
 const Login: React.FC = () => {
   const [username, setUsername] = useState('');
   const [phoneOrEmail, setPhoneOrEmail] = useState('');
   const [touched, setTouched] = useState(false);
-
+  const [error, setError] = useState<string | null>(null);
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
@@ -23,6 +24,7 @@ const Login: React.FC = () => {
   const PORT_MIDDLEWARE = import.meta.env.VITE_MIDDLEWARE;
 
   const handleLogin = async () => {
+    setError(null);
     console.log("handleLogin clicked");
     if (!isValid) return;
 
@@ -40,8 +42,11 @@ const Login: React.FC = () => {
 
       navigate("/step1");
 
-    } catch (error: any) {
-      console.error("GET failed with other error:", error);
+    } catch (error) {
+      const message = getErrorMessage(error);
+
+      console.error("Login failed:", message);
+      setError(message);
     }
   };
 
@@ -77,6 +82,13 @@ const Login: React.FC = () => {
           יש למלא טלפון או אימייל תקינים
         </div>
       )}
+
+      {error && (
+        <div className="error-text">
+          {error}
+        </div>
+      )}
+
 
       <button onClick={handleLogin} disabled={!isValid}>
         התחבר
