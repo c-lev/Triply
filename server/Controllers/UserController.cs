@@ -5,6 +5,8 @@ using Server.Model;
 
 [ApiController]
 [Route("api/[controller]")]
+
+
 public class UserController : ControllerBase
 {
     private readonly AllTables _context;
@@ -27,15 +29,29 @@ public class UserController : ControllerBase
         // return CreatedAtAction(nameof(GetUser), new { name = user.Name, Phone = user.Phone, Email = user.Email }, userEntity);
     }
 
+
+
+
     // GET - לקוח לפי שם וסיסמה
     [HttpGet("{name}/{PhoneOrEmail}")]
     public async Task<ActionResult<Users>> GetUser(string name, string PhoneOrEmail)
     {
-        var user = await _context.users.FirstOrDefaultAsync(u => u.Name == name && u.PhoneOrEmail == PhoneOrEmail );
+
+        var user = await _context.users
+    .AsNoTracking()
+    .FirstOrDefaultAsync(u =>
+         u.PhoneOrEmail == PhoneOrEmail);
+        // var user = await _context.users.FirstOrDefaultAsync(u => u.Name == name && u.PhoneOrEmail == PhoneOrEmail );
+        if(user.Name != name){return BadRequest("השם לא תואם את מספר הטלפון או עם כתובת המייל");}
         if (user == null) return NotFound();
-        return user;
+        return Ok(user);
     }
 }
+
+
+
+
+
 
 
 
