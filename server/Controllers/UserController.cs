@@ -21,12 +21,12 @@ public class UserController : ControllerBase
             Id = Guid.NewGuid(),
             Name = user.Name,
             PhoneOrEmail = user.PhoneOrEmail,
-           
+
         };
         _context.users.Add(userEntity);
         await _context.SaveChangesAsync();
         return Ok(userEntity);
-        // return CreatedAtAction(nameof(GetUser), new { name = user.Name, Phone = user.Phone, Email = user.Email }, userEntity);
+
     }
 
 
@@ -37,13 +37,20 @@ public class UserController : ControllerBase
     public async Task<ActionResult<Users>> GetUser(string name, string PhoneOrEmail)
     {
 
+
         var user = await _context.users
-    .AsNoTracking()
-    .FirstOrDefaultAsync(u =>
-         u.PhoneOrEmail == PhoneOrEmail);
-        // var user = await _context.users.FirstOrDefaultAsync(u => u.Name == name && u.PhoneOrEmail == PhoneOrEmail );
-        if(user.Name != name){return BadRequest("השם לא תואם את מספר הטלפון או עם כתובת המייל");}
+            .AsNoTracking()
+            .FirstOrDefaultAsync(u =>
+                u.PhoneOrEmail == PhoneOrEmail);
+
         if (user == null) return NotFound();
+        if (user.Name != name)
+        {
+            return BadRequest(new
+            {
+                message = "השם לא תואם למספר הטלפון או לכתובת המייל"
+            });
+        }
         return Ok(user);
     }
 }

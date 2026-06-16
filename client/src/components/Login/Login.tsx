@@ -5,6 +5,8 @@ import { setUser } from '../../redux/slices/userSlice';
 import './Login.scss';
 import axios from "axios";
 import { getErrorMessage } from "../../utils/getErrorMessage";
+import ErrorModal from "../errorBox/ErrorBox";
+import axiosClient from "../../api/axioaClient";
 
 const Login: React.FC = () => {
   const [username, setUsername] = useState('');
@@ -23,32 +25,61 @@ const Login: React.FC = () => {
 
   const PORT_MIDDLEWARE = import.meta.env.VITE_MIDDLEWARE;
 
-  const handleLogin = async () => {
-    setError(null);
-    console.log("handleLogin clicked");
-    if (!isValid) return;
+  // const handleLogin = async () => {
+  //   setError(null);
+  //   console.log("handleLogin clicked");
+  //   if (!isValid) return;
 
-    try {
-      const response = await axios.get(
-        `${PORT_MIDDLEWARE}/api/User/${encodeURIComponent(username)}/${encodeURIComponent(phoneOrEmail)}`
-      );
+  //   try {
+  //     const response = await axios.get(
+  //       `${PORT_MIDDLEWARE}/api/User/${encodeURIComponent(username)}/${encodeURIComponent(phoneOrEmail)}`
+  //     );
 
-      console.log("User found:", response.data);
+  //     console.log("User found:");
 
-      dispatch(setUser({
-        username,
-        phoneOrEmail
-      }));
+  //     dispatch(setUser({
+  //       username,
+  //       phoneOrEmail
+  //     }));
 
-      navigate("/step1");
+  //     navigate("/step1");
 
-    } catch (error) {
-      const message = getErrorMessage(error);
+  //   } catch (error) {
+  //     const message = getErrorMessage(error);
 
-      console.error("Login failed:", message);
-      setError(message);
-    }
-  };
+  //     console.error("Login failed:", message);
+  //     setError(message);
+  //   }
+  // };
+
+
+
+
+const handleLogin = async () => {
+  console.log("I in login");
+  
+  if (!isValid) return;
+try {
+  const response = await axiosClient.get(
+    `/api/User/${encodeURIComponent(username)}/${encodeURIComponent(phoneOrEmail)}`
+  );
+  console.log("ween!!");
+  
+
+  dispatch(setUser({ username, phoneOrEmail }));
+  console.log("to step1");
+  
+  navigate("/step1");
+  } catch (error) {
+    console.log("Login failed"); 
+  // לא צריך setError
+}
+};
+
+
+
+
+
 
   return (
     <div className="login-container">
@@ -83,11 +114,11 @@ const Login: React.FC = () => {
         </div>
       )}
 
-      {error && (
+      {/* {error && (
         <div className="error-text">
           {error}
         </div>
-      )}
+      )} */}
 
 
       <button onClick={handleLogin} disabled={!isValid}>
@@ -97,6 +128,13 @@ const Login: React.FC = () => {
       <button className="google-btn" onClick={handleLogin}>
         התחברות עם Google
       </button>
+
+      {/* {error && (
+  <ErrorModal
+    message={error}
+    onClose={() => setError(null)}
+  />
+)} */}
     </div>
   );
 };
