@@ -15,7 +15,8 @@ public class EreaController : ControllerBase
     [HttpGet("name")]
     public async Task<ActionResult<Erea>> GetEreaId(String name)
     {
-        var id = await _context.sites.FindAsync(name);
+        var id = await _context.ereas
+        .FirstOrDefaultAsync(e => e.EreaName == name);
         if(id == null){return NotFound();}
         return Ok(id);
     }

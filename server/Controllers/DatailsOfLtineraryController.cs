@@ -12,7 +12,7 @@ public class DetailsOfItineraryController : ControllerBase
     public DetailsOfItineraryController(AllTables context) => _context = context;
 
     [HttpPost()]
-    public async Task<ActionResult<Ltinerary>> CreateLtinerary(DetailsOfLtineraryDBO detailsOfLtinerary)
+    public async Task<ActionResult<DetailsOfLtinerary>> CreateDetailsOfLtinerary(DetailsOfLtineraryDBO detailsOfLtinerary)
     {
         var detailsOfLtineraryEntity = new DetailsOfLtinerary
         {

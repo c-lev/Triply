@@ -1,6 +1,4 @@
 using System.ComponentModel.DataAnnotations;
-// using System.Collections.Generic;
-// using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.Identity.Client;
 namespace Server.Model
@@ -20,8 +18,8 @@ namespace Server.Model
         public Erea Ereas{get;set;}
         public List<DetailsOfLtinerary> detailsOfLtinerary{get;set;}
         public bool enabled{get;set;} = true;
-        public DateTime dateNoEnabked{get;set;}
-        public string descriptionNoEnabked{get;set;}
+        public DateTime? dateNoEnabked{get;set;}
+        public string? descriptionNoEnabked{get;set;}
         public int stayTime{get;set;}
         public int openingHours{get;set;}
         public int closingTime{get;set;}
