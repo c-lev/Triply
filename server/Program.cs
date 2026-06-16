@@ -1,91 +1,73 @@
-
-
 using Server.Data;
 using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
-Console.WriteLine("PROGRAM START");
-builder.Services.AddDbContext<AllTables>(options=>
-options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+var isTesting = builder.Environment.IsEnvironment("Testing");
+
+builder.Services.AddDbContext<AllTables>(options =>
+{
+    if (isTesting)
+    {
+        options.UseInMemoryDatabase("TestDb");
+    }
+    else
+    {
+        options.UseSqlServer(
+            builder.Configuration.GetConnectionString("DefaultConnection"));
+    }
+});
+
+// =========================
+// SERVICES
+// =========================
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddOpenApi();
 
+// =========================
+// CORS
+// =========================
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("ClientPolicy",
-        policy =>
-        {
-            policy
-                .WithOrigins("http://localhost:5173") // ❌ כאן צריך לשים את הכתובת של ה-Frontend שלך
-                .AllowAnyHeader()
-                .AllowAnyMethod();
-        });
+    options.AddPolicy("ClientPolicy", policy =>
+    {
+        policy.WithOrigins("http://localhost:5173")
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
 });
-
 
 var app = builder.Build();
 
-
-
-using (var scope = app.Services.CreateScope())
+// =========================
+// SEEDER רק לא טסטים
+// =========================
+if (!app.Environment.IsEnvironment("Testing"))
 {
-    Console.WriteLine("'server is up'");
-    var dbContext = scope.ServiceProvider.GetRequiredService<AllTables>();
+    using var scope = app.Services.CreateScope();
+    var context = scope.ServiceProvider.GetRequiredService<AllTables>();
 
-    dbContext.Database.Migrate();
+    var basePath = AppDomain.CurrentDomain.BaseDirectory;
+
+    await new EreaSeeder(context)
+        .SeedFromCsv(Path.Combine(basePath, "data", "text", "erea.csv"));
+
+    await new InterestsSeeder(context)
+        .SeedFromCsv(Path.Combine(basePath, "data", "text", "interests.csv"));
+
+    await new TypeSeeder(context)
+        .SeedFromCsv(Path.Combine(basePath, "data", "text", "type.csv"));
 }
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-    app.UseSwagger();
-    app.UseSwaggerUI();
-    app.UseSwaggerUI(c=>
-    {
-        c.SwaggerEndpoint("/swagger/v1/swagger.json", "Music API V1");
-        c.RoutePrefix = string.Empty; 
-    });
-}
-
-// app.UseHttpsRedirection();//ruturn to healeted
-app.UseAuthentication();
-app.UseAuthorization();
-
+// =========================
+// PIPELINE
+// =========================
 app.UseCors("ClientPolicy");
 
-
-// חשוב גם זה בדרך כלל בפרויקטים אמיתיים
 app.MapControllers();
-using (var scope = app.Services.CreateScope())
-{
-    try{
-    var context = scope.ServiceProvider.GetRequiredService<AllTables>();
-    var seeder1 = new EreaSeeder(context);
-    var seeder2 = new InterestsSeeder(context);
-    var seeder3 = new TypeSeeder(context);
-
-    string filePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "data","text", "erea.csv");
-    await seeder1.SeedFromCsv(filePath);
-
-    filePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "data","text", "interests.csv");
-    await seeder2.SeedFromCsv(filePath);
-
-    filePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "data","text", "type.csv");
-    await seeder3.SeedFromCsv(filePath);
-    }
-    catch(Exception ex)
-    {
-        Console.WriteLine(ex.Message);
-    }
-}
-
-
-
-
-
-
 
 app.Run();
+
+public partial class Program { }
