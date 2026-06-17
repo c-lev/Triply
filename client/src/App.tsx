@@ -47,7 +47,10 @@
 
 
 
-
+import { useState } from "react";
+import ErrorModal from "./components/errorBox/ErrorBox"
+// import ErrorModal from ".src/components/ErrorModal/ErrorModal";
+import { registerErrorHandler } from "./errors/errorBus";
 
 
 import React from 'react';
@@ -55,7 +58,6 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Provider } from 'react-redux';
 import { store } from './redux/store'; // ודא שהנתיב נכון
 import { TripProvider } from './components/TripContext/TripContext';
-
 import Login from './components/Login/Login';
 import Step1 from './components/step1/step1';
 import Step2 from './components/step2/step2';
@@ -66,6 +68,12 @@ import SplashScreen from './components/SplashScreen';
 import './App.scss';
 
 const App: React.FC = () => {
+  const [error, setError] = useState<{ message: string; type: string } | null>(null);
+
+  registerErrorHandler((message, type) => {
+    setError({ message, type: type || "api" });
+  });
+
   return (
     <Provider store={store}>
       <TripProvider>
@@ -82,8 +90,13 @@ const App: React.FC = () => {
 
               </Routes>
             </Router>
-                              return <SplashScreen />;
-
+            {error && (
+              <ErrorModal
+                message={error.message}
+                type={error.type as any}
+                onClose={() => setError(null)}
+              />
+            )}
           </div>
         </div>
       </TripProvider>
