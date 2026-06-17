@@ -62,7 +62,7 @@ import Step2 from './components/step2/step2';
 import Summary from './components/summary/summary';
 import SmartRoute from './components/SmartRoute/SmartRoute';
 import PreviousRoutes from './components/PreviousRoutes/PreviousRoutes';
-
+import SplashScreen from './components/SplashScreen';
 import './App.scss';
 
 const App: React.FC = () => {
@@ -79,8 +79,11 @@ const App: React.FC = () => {
                 <Route path="/summary" element={<Summary />} />
                 <Route path="/smart-route" element={<SmartRoute />} />
                 <Route path="/previous-routes" element={<PreviousRoutes />} />
+
               </Routes>
             </Router>
+                              return <SplashScreen />;
+
           </div>
         </div>
       </TripProvider>
@@ -88,4 +91,6 @@ const App: React.FC = () => {
   );
 };
 
+
 export default App;
+
