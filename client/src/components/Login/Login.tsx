@@ -8,6 +8,10 @@ import { getErrorMessage } from "../../utils/getErrorMessage";
 import ErrorModal from "../errorBox/ErrorBox";
 import axiosClient from "../../api/axioaClient";
 
+import { loginWithGoogle } from "../../auth";
+import type { User } from "firebase/auth";
+import { GoogleLogin } from '@react-oauth/google';
+
 const Login: React.FC = () => {
   const [username, setUsername] = useState('');
   const [phoneOrEmail, setPhoneOrEmail] = useState('');
@@ -66,14 +70,22 @@ const Login: React.FC = () => {
 
 
 
+      dispatch(setUser({
+        username: user.displayName ?? "",
+        phoneOrEmail: user.email ?? ""
+      }));
 
+      navigate("/step1");
+    } catch (error) {
+      console.log("Google login failed");
+    }
+  };
 
   return (
     <div className="login-container">
       <h2>ברוכים הבאים</h2>
       <p className="subtitle">התחברו כדי להמשיך למערכת</p>
 
-      {/* שם משתמש */}
       <div className={`input-box ${username ? "filled" : ""}`}>
         <label className="floating-label">שם משתמש</label>
         <input
@@ -84,7 +96,6 @@ const Login: React.FC = () => {
         />
       </div>
 
-      {/* טלפון / אימייל */}
       <div className={`input-box ${phoneOrEmail ? "filled" : ""}`}>
         <label className="floating-label">טלפון או אימייל</label>
         <input
@@ -106,10 +117,11 @@ const Login: React.FC = () => {
         התחבר
       </button>
 
-      <button className="google-btn" onClick={handleLogin}>
+      {/* <button className="google-btn" onClick={handleGoogleLogin}>
+       
         התחברות עם Google
-      </button>
-
+      </button> */}
+<GoogleLogin onSuccess={handleGoogleLogin} onError={()=>console.log("faild")} ></GoogleLogin>
     </div>
   );
 };
