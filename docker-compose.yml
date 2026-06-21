@@ -1,0 +1,76 @@
+services:
+  api:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+
+    container_name: server-api
+
+    ports:
+      - "5010:5010"
+
+    env_file:
+      - /server/.env
+
+    depends_on:
+      - sqlserver
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver
+
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "Mc408105302"
+
+    ports:
+      - "1434:1433"
+
+    volumes:
+      - sql_data:/var/opt/mssql
+
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+
+    container_name: client-app
+
+    ports:
+      - "5173:5173"
+
+    volumes:
+      - ./client:/app # מעלה את הקוד שלך אבל לא מוחק node_modules
+      - /app/node_modules # משאיר את ההתקנות של npm בתוך הקונטיינר
+
+    command: npm run dev -- --host 0.0.0.0
+    env_file:
+      - /client/.env
+
+    
+
+    depends_on:
+      - api
+
+
+
+  middleware:
+    build:
+      context: ./middleware 
+      dockerfile: Dockerfile
+    container_name: middleware # הנתיב לתיקיית ה-Node שלך
+    ports:
+      - "3000:3000"          # הפורט שבו השרת יאזין
+    volumes:
+      - ./middleware:/app    # מיפוי הקבצים מהמערכת לקונטיינר
+      - /app/node_modules    # למנוע החלפה של node_modules
+    depends_on:
+      - api    
+    env_file:
+      - /middleware/.env
+   
+
+
+
+volumes:
+  sql_data:
