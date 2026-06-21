@@ -16,12 +16,27 @@ const Login: React.FC = () => {
   const [username, setUsername] = useState('');
   const [phoneOrEmail, setPhoneOrEmail] = useState('');
   const [touched, setTouched] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  // const [error, setError] = useState<string | null>(null);
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  const isEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-  const isPhone = (value: string) => /^[0-9]{9,10}$/.test(value);
+  // const isEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  // const isPhone = (value: string) => /^[0-9]{9,10}$/.test(value);
+
+  const isEmail = (value: string): boolean => {
+    const emailRegex =
+      /^(?=.{1,254}$)(?=.{1,64}@)[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/;
+
+    return emailRegex.test(value.trim());
+  };
+
+  const isPhone = (value: string): boolean => {
+    const phone = value.replace(/[\s\-()]/g, "");
+
+    const phoneRegex = /^(?:\+?\d{1,3})?0?5\d{8}$/;
+
+    return phoneRegex.test(phone);
+  };
 
   const isValid =
     username.trim().length > 0 &&
@@ -31,30 +46,29 @@ const Login: React.FC = () => {
 
   const handleLogin = async () => {
     console.log("I in login");
-
     if (!isValid) return;
-
     try {
-      const response = await axiosClient.get(
-        `/api/User/${encodeURIComponent(username)}/${encodeURIComponent(phoneOrEmail)}`
+      const name = username;
+      const iphoneOrEmail = encodeURIComponent(phoneOrEmail);
+      const response = await axiosClient.post(
+        `${PORT_MIDDLEWARE}/api/User/found`,
+        {
+          name,
+          iphoneOrEmail
+        }
       );
-
       console.log("ween!!");
-
       dispatch(setUser({ username, phoneOrEmail }));
       console.log("to step1");
-
       navigate("/step1");
     } catch (error) {
       console.log("Login failed");
+      // לא צריך setError
     }
   };
 
-  const handleGoogleLogin = async () => {
-    try {
-      const user: User | null = await loginWithGoogle();
 
-      if (!user) return;
+
 
       dispatch(setUser({
         username: user.displayName ?? "",
@@ -97,6 +111,7 @@ const Login: React.FC = () => {
           יש למלא טלפון או אימייל תקינים
         </div>
       )}
+
 
       <button onClick={handleLogin} disabled={!isValid}>
         התחבר
