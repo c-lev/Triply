@@ -5,6 +5,8 @@ import ltineraryController from "./controllers/ltinerary_controller";
 import routeController from "./controllers/route_controller";
 import datailsOfLtinerarycontroller from "./controllers/datailsOfLtinerary_controller";
 import ereaController from "./controllers/erea_controller";
+import interestsController from "./controllers/interests_controller";
+import typeController from "./controllers/type_controller";
 import cors from "cors";
 const MY_PORT = process.env.MY_PORT;
 const API_CORS = process.env.API_CORS;
@@ -29,6 +31,9 @@ app.use("/api/Ltinerary" ,ltineraryController);
 app.use("/api/Site" ,routeController);
 app.use("/api/DetailsOfLtinerary", datailsOfLtinerarycontroller);
 app.use("/api/Erea",ereaController);
+app.use("/api/Interests",interestsController);
+app.use("/api/Type",typeController);
+
 
 // app.site("/api/site")
 

@@ -2,18 +2,37 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { RootState } from '../../redux/store';
-
+import { useEffect } from "react";
 import { setStepTwoData } from '../../redux/slices/stepTwoSlice';
 import '../Step1/Step1.scss';
+// import axios from "axios";
+import axiosClient from "../../api/axioaClient";
 
 const Step2: React.FC = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const PORT_MIDDLEWARE = import.meta.env.VITE_MIDDLEWARE;
+
 
   // מחברים את ה-state של Redux
   const { region, duration, startLocation } = useSelector(
     (state: RootState) => state.stepTwo
   );
+
+  const [areaNames, setareaNames] = React.useState<string[]>([]);
+
+  useEffect(() => {
+    const fetchareaNames = async () => {
+      const { data } = await axiosClient.get<string[]>(
+        `${PORT_MIDDLEWARE}/api/Erea/names`
+      );
+      setareaNames(["בחר אזור", ...data]);
+    };
+    fetchareaNames();
+   
+
+  }, []);
+
 
   const handleNext = () => {
     dispatch(setStepTwoData({ region, duration, startLocation }));
@@ -48,8 +67,20 @@ const Step2: React.FC = () => {
 
         <div className="input-group">
           <label>אזור</label>
+
           <select
+            className="selectType"
             value={region}
+            onChange={e => handleRegionChange(e.target.value)}
+          >
+            {areaNames.map((style) => (
+              <option key={style} value={style}>
+                {style}
+              </option>
+            ))}
+          </select>
+          {/* <select
+            value={names}
             onChange={e => handleRegionChange(e.target.value)}
           >
             <option value="">בחר אזור</option>
@@ -59,7 +90,7 @@ const Step2: React.FC = () => {
             <option value="מרכז">מרכז</option>
             <option value="חיפה">חיפה</option>
             <option value="שפלה">שפלה</option>
-          </select>
+          </select> */}
         </div>
 
         <div className="input-group">

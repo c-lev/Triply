@@ -17,7 +17,18 @@ public class EreaController : ControllerBase
     {
         var id = await _context.ereas
         .FirstOrDefaultAsync(e => e.EreaName == name);
-        if(id == null){return NotFound();}
+        if (id == null) { return NotFound(); }
         return Ok(id);
+    }
+
+
+    [HttpGet("names")]
+    public async Task<ActionResult<List<string>>> GetEreaNames()
+    {
+        var names = await _context.ereas
+            .Select(e => e.EreaName)
+            .ToListAsync();
+
+        return Ok(names);
     }
 }
