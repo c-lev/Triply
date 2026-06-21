@@ -8,6 +8,10 @@ import { getErrorMessage } from "../../utils/getErrorMessage";
 import ErrorModal from "../errorBox/ErrorBox";
 import axiosClient from "../../api/axioaClient";
 
+import { loginWithGoogle } from "../../auth";
+import type { User } from "firebase/auth";
+import { GoogleLogin } from '@react-oauth/google';
+
 const Login: React.FC = () => {
   const [username, setUsername] = useState('');
   const [phoneOrEmail, setPhoneOrEmail] = useState('');
@@ -25,68 +29,49 @@ const Login: React.FC = () => {
 
   const PORT_MIDDLEWARE = import.meta.env.VITE_MIDDLEWARE;
 
-  // const handleLogin = async () => {
-  //   setError(null);
-  //   console.log("handleLogin clicked");
-  //   if (!isValid) return;
+  const handleLogin = async () => {
+    console.log("I in login");
 
-  //   try {
-  //     const response = await axios.get(
-  //       `${PORT_MIDDLEWARE}/api/User/${encodeURIComponent(username)}/${encodeURIComponent(phoneOrEmail)}`
-  //     );
+    if (!isValid) return;
 
-  //     console.log("User found:");
+    try {
+      const response = await axiosClient.get(
+        `/api/User/${encodeURIComponent(username)}/${encodeURIComponent(phoneOrEmail)}`
+      );
 
-  //     dispatch(setUser({
-  //       username,
-  //       phoneOrEmail
-  //     }));
+      console.log("ween!!");
 
-  //     navigate("/step1");
+      dispatch(setUser({ username, phoneOrEmail }));
+      console.log("to step1");
 
-  //   } catch (error) {
-  //     const message = getErrorMessage(error);
+      navigate("/step1");
+    } catch (error) {
+      console.log("Login failed");
+    }
+  };
 
-  //     console.error("Login failed:", message);
-  //     setError(message);
-  //   }
-  // };
+  const handleGoogleLogin = async () => {
+    try {
+      const user: User | null = await loginWithGoogle();
 
+      if (!user) return;
 
+      dispatch(setUser({
+        username: user.displayName ?? "",
+        phoneOrEmail: user.email ?? ""
+      }));
 
-
-const handleLogin = async () => {
-  console.log("I in login");
-  
-  if (!isValid) return;
-try {
-  const response = await axiosClient.get(
-    `/api/User/${encodeURIComponent(username)}/${encodeURIComponent(phoneOrEmail)}`
-  );
-  console.log("ween!!");
-  
-
-  dispatch(setUser({ username, phoneOrEmail }));
-  console.log("to step1");
-  
-  navigate("/step1");
-  } catch (error) {
-    console.log("Login failed"); 
-  // לא צריך setError
-}
-};
-
-
-
-
-
+      navigate("/step1");
+    } catch (error) {
+      console.log("Google login failed");
+    }
+  };
 
   return (
     <div className="login-container">
       <h2>ברוכים הבאים</h2>
       <p className="subtitle">התחברו כדי להמשיך למערכת</p>
 
-      {/* שם משתמש */}
       <div className={`input-box ${username ? "filled" : ""}`}>
         <label className="floating-label">שם משתמש</label>
         <input
@@ -97,7 +82,6 @@ try {
         />
       </div>
 
-      {/* טלפון / אימייל */}
       <div className={`input-box ${phoneOrEmail ? "filled" : ""}`}>
         <label className="floating-label">טלפון או אימייל</label>
         <input
@@ -114,27 +98,15 @@ try {
         </div>
       )}
 
-      {/* {error && (
-        <div className="error-text">
-          {error}
-        </div>
-      )} */}
-
-
       <button onClick={handleLogin} disabled={!isValid}>
         התחבר
       </button>
 
-      <button className="google-btn" onClick={handleLogin}>
+      {/* <button className="google-btn" onClick={handleGoogleLogin}>
+       
         התחברות עם Google
-      </button>
-
-      {/* {error && (
-  <ErrorModal
-    message={error}
-    onClose={() => setError(null)}
-  />
-)} */}
+      </button> */}
+<GoogleLogin onSuccess={handleGoogleLogin} onError={()=>console.log("faild")} ></GoogleLogin>
     </div>
   );
 };
