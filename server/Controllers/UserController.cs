@@ -16,43 +16,88 @@ public class UserController : ControllerBase
     [HttpPost("Users")]
     public async Task<ActionResult<Users>> CreateUser(UsersDTO user)
     {
-        var userEntity = new Users
-        {
-            Id = Guid.NewGuid(),
-            Name = user.Name,
-            PhoneOrEmail = user.PhoneOrEmail,
+        // var userEntity = new Users
+        // {
+        //     Id = Guid.NewGuid(),
+        //     Name = user.Name,
+        //     PhoneOrEmail = user.PhoneOrEmail,
 
-        };
-        _context.users.Add(userEntity);
-        await _context.SaveChangesAsync();
-        return Ok(userEntity);
-
-    }
-
-
+        // };
+        // _context.users.Add(userEntity);
+        // await _context.SaveChangesAsync();
+        // return Ok(userEntity);
+        Console.WriteLine(user.Name);
+        Console.WriteLine(user.PhoneOrEmail);
 
 
-    // GET - לקוח לפי שם וסיסמה
-    [HttpGet("{name}/{PhoneOrEmail}")]
-    public async Task<ActionResult<Users>> GetUser(string name, string PhoneOrEmail)
-    {
-
-
-        var user = await _context.users
+        var checkUser = await _context.users
             .AsNoTracking()
             .FirstOrDefaultAsync(u =>
-                u.PhoneOrEmail == PhoneOrEmail);
+                u.PhoneOrEmail == user.PhoneOrEmail);
 
-        if (user == null) return NotFound();
-        if (user.Name != name)
+        if (checkUser == null)
+        {
+            var userEntity = new Users
+            {
+                Id = Guid.NewGuid(),
+                Name = user.Name,
+                PhoneOrEmail = user.PhoneOrEmail,
+
+            };
+            _context.users.Add(userEntity);
+            await _context.SaveChangesAsync();
+            return Ok(userEntity);
+
+        }
+        // return NotFound();
+        if (checkUser.Name != user.Name)
         {
             return BadRequest(new
             {
                 message = "השם לא תואם למספר הטלפון או לכתובת המייל"
             });
         }
-        return Ok(user);
+        return Ok(checkUser);
     }
+
+
+
+
+    // GET - לקוח לפי שם וסיסמה
+    //     [HttpGet("Users")]
+    //     public async Task<ActionResult<Users>> GetUser(string name, string PhoneOrEmail)
+    //     {
+
+
+    //         var user = await _context.users
+    //             .AsNoTracking()
+    //             .FirstOrDefaultAsync(u =>
+    //                 u.PhoneOrEmail == PhoneOrEmail);
+
+    //         if (user == null)
+    //         {
+    //             var userEntity = new Users
+    //         {
+    //             Id = Guid.NewGuid(),
+    //             Name = user.Name,
+    //             PhoneOrEmail = user.PhoneOrEmail,
+
+    //         };
+    //         _context.users.Add(userEntity);
+    //         await _context.SaveChangesAsync();
+    //         return Ok(userEntity);
+
+    //         } 
+    //         // return NotFound();
+    //         if (user.Name != name)
+    //         {
+    //             return BadRequest(new
+    //             {
+    //                 message = "השם לא תואם למספר הטלפון או לכתובת המייל"
+    //             });
+    //         }
+    //         return Ok(user);
+    //     }
 }
 
 
