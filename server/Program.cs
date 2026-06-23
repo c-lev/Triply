@@ -48,7 +48,7 @@ if (!app.Environment.IsEnvironment("Testing"))
 {
     using var scope = app.Services.CreateScope();
     var context = scope.ServiceProvider.GetRequiredService<AllTables>();
-
+    await context.Database.MigrateAsync();
     var basePath = AppDomain.CurrentDomain.BaseDirectory;
 
     await new EreaSeeder(context)
@@ -65,7 +65,11 @@ if (!app.Environment.IsEnvironment("Testing"))
 // PIPELINE
 // =========================
 app.UseCors("ClientPolicy");
-
+if (app.Environment.IsDevelopment())
+{
+app.UseSwagger();
+app.UseSwaggerUI();
+}
 app.MapControllers();
 
 app.Run();
