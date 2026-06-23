@@ -28,7 +28,7 @@ const Step1: React.FC = () => {
       setInterestsNames(data);
     };
     fetchinterestsNames();
-  }, []);
+      }, []);
   useEffect(() => {
     const fetchtypeNames = async () => {
       const { data } = await axiosClient.get<string[]>(
@@ -78,7 +78,7 @@ const Step1: React.FC = () => {
           </div>
         </div>
 
-        {/* תאריך */}
+
         <div className="input-group">
           <label>תאריך</label>
 
@@ -153,7 +153,7 @@ const Step1: React.FC = () => {
 
       </div>
     </div>
-  );
+ );
 };
 
 export default Step1;

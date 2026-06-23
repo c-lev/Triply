@@ -102,10 +102,8 @@ const Login: React.FC = () => {
         התחבר
       </button>
 
-      {/* <button className="google-btn" onClick={handleGoogleLogin}>
-       
-        התחברות עם Google
-      </button> */}
+      {
+      }
 <GoogleLogin onSuccess={handleGoogleLogin} onError={()=>console.log("faild")} ></GoogleLogin>
     </div>
   );
