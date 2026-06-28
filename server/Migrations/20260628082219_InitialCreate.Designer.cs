@@ -12,8 +12,8 @@ using Server.Data;
 namespace server.Migrations
 {
     [DbContext(typeof(AllTables))]
-    [Migration("20260623140854_MakeDateNoEnabkedNullable")]
-    partial class MakeDateNoEnabkedNullable
+    [Migration("20260628082219_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
