@@ -28,8 +28,11 @@ namespace TravelAPI.Controllers
                 EreaId = site.EreaId,
                 stayTime = site.stayTime,
                 openingHours = site.openingHours,
-                closingTime = site.closingTime
+                closingTime = site.closingTime,
+
             };
+            if (site == null) return NotFound();
+
             _context.sites.Add(siteEntity);
             await _context.SaveChangesAsync();
             return Ok(siteEntity);

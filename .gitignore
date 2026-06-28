@@ -124,9 +124,5 @@ nunit-*.xml
 
 /server/.env
 /middleware/.env
-<<<<<<< HEAD
 /client/.env
-=======
-/client/.env
-
->>>>>>> e490d93004a8ecd5ca53bec943bb9f5acfad759a
+/.env

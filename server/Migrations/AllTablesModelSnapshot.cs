@@ -17,7 +17,7 @@ namespace server.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.0-preview.1.25081.1")
+                .HasAnnotation("ProductVersion", "10.0.9")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -123,11 +123,10 @@ namespace server.Migrations
                     b.Property<int>("closingTime")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("dateNoEnabked")
+                    b.Property<DateTime?>("dateNoEnabked")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("descriptionNoEnabked")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("enabled")

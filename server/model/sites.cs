@@ -18,8 +18,8 @@ namespace Server.Model
         public Erea Ereas{get;set;}
         public List<DetailsOfLtinerary> detailsOfLtinerary{get;set;}
         public bool enabled{get;set;} = true;
-        public DateTime? dateNoEnabked{get;set;}
-        public string? descriptionNoEnabked{get;set;}
+        public DateTime? dateNoEnabked{get;set;} = null;
+        public string? descriptionNoEnabked{get;set;} = null;
         public int stayTime{get;set;}
         public int openingHours{get;set;}
         public int closingTime{get;set;}

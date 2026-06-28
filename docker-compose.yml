@@ -7,7 +7,7 @@ services:
     container_name: server-api
 
     ports:
-      - "5010:5010"
+      - "${API_PORT}:${API_PORT}"
 
     env_file:
       - /server/.env
@@ -21,10 +21,10 @@ services:
 
     environment:
       ACCEPT_EULA: "Y"
-      SA_PASSWORD: "Mc408105302"
+      SA_PASSWORD: ${SA_PADDWORD}
 
     ports:
-      - "1434:1433"
+      - "${SQL_PORT}:${SQL_PORT_}"
 
     volumes:
       - sql_data:/var/opt/mssql
@@ -37,7 +37,7 @@ services:
     container_name: client-app
 
     ports:
-      - "5173:5173"
+      - "${CLIENT_PORT}:${CLIENT_PORT}"
 
     volumes:
       - ./client:/app # מעלה את הקוד שלך אבל לא מוחק node_modules
@@ -60,7 +60,7 @@ services:
       dockerfile: Dockerfile
     container_name: middleware # הנתיב לתיקיית ה-Node שלך
     ports:
-      - "3000:3000"          # הפורט שבו השרת יאזין
+      - "${MIDDLEWARE_PORT}:${MIDDLEWARE_PORT}"          # הפורט שבו השרת יאזין
     volumes:
       - ./middleware:/app    # מיפוי הקבצים מהמערכת לקונטיינר
       - /app/node_modules    # למנוע החלפה של node_modules

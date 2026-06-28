@@ -65,7 +65,7 @@ if (!app.Environment.IsEnvironment("Testing"))
 // PIPELINE
 // =========================
 app.UseCors("ClientPolicy");
-if (app.Environment.IsDevelopment())
+// if (app.Environment.IsDevelopment())
 {
 app.UseSwagger();
 app.UseSwaggerUI();

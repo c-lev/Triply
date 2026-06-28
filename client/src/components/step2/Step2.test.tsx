@@ -1,109 +1,108 @@
-// // Step2.test.tsx
-// import React from 'react';
-// import { render, screen, fireEvent } from '@testing-library/react';
-// import '@testing-library/jest-dom';
+import React from 'react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { vi } from 'vitest';
+import Step2 from './Step2';
+import { setStepTwoData } from '../../redux/slices/stepTwoSlice';
 
-// import Step2 from './Step2';
-// import { setStepTwoData } from '../../redux/slices/stepTwoSlice';
+/* ---------------- mocks ---------------- */
 
-// const mockNavigate = jest.fn();
-// const mockDispatch = jest.fn();
+const mockNavigate = vi.fn();
+const mockDispatch = vi.fn();
 
-// jest.mock('react-router-dom', () => ({
-//   useNavigate: () => mockNavigate,
-// }));
+vi.mock('react-router-dom', () => ({
+  useNavigate: () => mockNavigate,
+}));
 
-// jest.mock('react-redux', () => ({
-//   useDispatch: () => mockDispatch,
-//   useSelector: (selector: any) =>
-//     selector({
-//       stepTwo: {
-//         region: 'מרכז',
-//         duration: 3,
-//         startLocation: 'תל אביב',
-//       },
-//     }),
-// }));
+vi.mock('react-redux', () => ({
+  useDispatch: () => mockDispatch,
+  useSelector: (cb: any) =>
+    cb({
+      stepTwo: {
+        region: '',
+        duration: 2,
+        startLocation: '',
+      },
+    }),
+}));
 
-// jest.mock('../../redux/slices/stepTwoSlice', () => ({
-//   setStepTwoData: jest.fn((payload) => ({
-//     type: 'stepTwo/setStepTwoData',
-//     payload,
-//   })),
-// }));
+vi.mock('../../api/axiosClient', () => ({
+  default: {
+    get: vi.fn(() =>
+      Promise.resolve({
+        data: ['צפון', 'דרום', 'מרכז'],
+      })
+    ),
+  },
+}));
 
-// describe('Step2 Component', () => {
-//   beforeEach(() => {
-//     jest.clearAllMocks();
-//   });
+vi.mock('../../redux/slices/stepTwoSlice', () => ({
+  setStepTwoData: vi.fn((payload) => ({
+    type: 'stepTwo/setStepTwoData',
+    payload,
+  })),
+}));
 
-//   test('renders initial values from redux', () => {
-//     render(<Step2 />);
+/* ---------------- tests ---------------- */
 
-//     expect(screen.getByDisplayValue('מרכז')).toBeInTheDocument();
-//     expect(screen.getByDisplayValue('3')).toBeInTheDocument();
-//     expect(screen.getByDisplayValue('תל אביב')).toBeInTheDocument();
-//   });
+describe('Step2', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
 
-//   test('dispatches region change', () => {
-//     render(<Step2 />);
+  test('renders and loads areas from API', async () => {
+    render(<Step2 />);
 
-//     fireEvent.change(screen.getByDisplayValue('מרכז'), {
-//       target: { value: 'צפון' },
-//     });
+    await waitFor(() => {
+      expect(screen.getByText('צפון')).toBeInTheDocument();
+    });
+  });
 
-//     expect(mockDispatch).toHaveBeenCalled();
-//     expect(setStepTwoData).toHaveBeenCalledWith({
-//       region: 'צפון',
-//       duration: 3,
-//       startLocation: 'תל אביב',
-//     });
-//   });
+  test('dispatches region change', async () => {
+    render(<Step2 />);
 
-//   test('dispatches duration change', () => {
-//     render(<Step2 />);
+    await waitFor(() => screen.getByText('צפון'));
 
-//     fireEvent.change(screen.getByPlaceholderText('אורך זמן בשעות'), {
-//       target: { value: '5' },
-//     });
+    fireEvent.change(screen.getByRole('combobox'), {
+      target: { value: 'צפון' },
+    });
 
-//     expect(mockDispatch).toHaveBeenCalled();
-//     expect(setStepTwoData).toHaveBeenCalledWith({
-//       region: 'מרכז',
-//       duration: 5,
-//       startLocation: 'תל אביב',
-//     });
-//   });
+    expect(mockDispatch).toHaveBeenCalled();
+    expect(setStepTwoData).toHaveBeenCalled();
+  });
 
-//   test('dispatches location change', () => {
-//     render(<Step2 />);
+  test('dispatches duration change', () => {
+    render(<Step2 />);
 
-//     fireEvent.change(screen.getByPlaceholderText('מיקום יציאה'), {
-//       target: { value: 'חיפה' },
-//     });
+    fireEvent.change(screen.getByPlaceholderText('אורך זמן בשעות'), {
+      target: { value: '5' },
+    });
 
-//     expect(mockDispatch).toHaveBeenCalled();
-//     expect(setStepTwoData).toHaveBeenCalledWith({
-//       region: 'מרכז',
-//       duration: 3,
-//       startLocation: 'חיפה',
-//     });
-//   });
+    expect(mockDispatch).toHaveBeenCalled();
+  });
 
-//   test('navigates to summary on next', () => {
-//     render(<Step2 />);
+  test('dispatches location change', () => {
+    render(<Step2 />);
 
-//     fireEvent.click(screen.getByText('הבא'));
+    fireEvent.change(screen.getByPlaceholderText('מיקום יציאה'), {
+      target: { value: 'תל אביב' },
+    });
 
-//     expect(mockDispatch).toHaveBeenCalled();
-//     expect(mockNavigate).toHaveBeenCalledWith('/summary');
-//   });
+    expect(mockDispatch).toHaveBeenCalled();
+  });
 
-//   test('navigates back on prev', () => {
-//     render(<Step2 />);
+  test('navigates next', () => {
+    render(<Step2 />);
 
-//     fireEvent.click(screen.getByText('הקודם'));
+    fireEvent.click(screen.getByText('הבא'));
 
-//     expect(mockNavigate).toHaveBeenCalledWith('/step1');
-//   });
-// });
+    expect(mockNavigate).toHaveBeenCalledWith('/summary');
+  });
+
+  test('navigates prev', () => {
+    render(<Step2 />);
+
+    fireEvent.click(screen.getByText('הקודם'));
+
+    expect(mockNavigate).toHaveBeenCalledWith('/step1');
+  });
+});
