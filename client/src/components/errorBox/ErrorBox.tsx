@@ -4,6 +4,7 @@ import "./ErrorBox.scss"
 
 type Props = {
   message: string;
+  type?: string;
   onClose: () => void;
 };
 
@@ -30,7 +31,11 @@ type Props = {
 
 
 
-const ErrorModal: React.FC<Props> = ({ message, type = "api", onClose }) => {
+const ErrorModal: React.FC<Props> = ({
+  message,
+  type = "api",
+  onClose,
+}) => {
   return (
     <div className="error-overlay" onClick={onClose}>
       <div
