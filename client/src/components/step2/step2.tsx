@@ -79,22 +79,11 @@ const Step2: React.FC = () => {
               </option>
             ))}
           </select>
-          {/* <select
-            value={names}
-            onChange={e => handleRegionChange(e.target.value)}
-          >
-            <option value="">בחר אזור</option>
-            <option value="צפון">צפון</option>
-            <option value="נגב">נגב</option>
-            <option value="ירושלים">ירושלים</option>
-            <option value="מרכז">מרכז</option>
-            <option value="חיפה">חיפה</option>
-            <option value="שפלה">שפלה</option>
-          </select> */}
+          
         </div>
 
         <div className="input-group">
-          <label>אורך זמן</label>
+          <label>אורך זמן בשעות</label>
           <input
             type="number"
             placeholder="אורך זמן בשעות"

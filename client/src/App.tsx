@@ -1,48 +1,3 @@
-// import React from 'react';
-// import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-// import { TripProvider } from './components/TripContext/TripContext';
-
-// import Login from './components/Login/Login';
-// import Step1 from './components/step1/step1';
-// import Step2 from './components/step2/step2';
-// import Summary from './components/summary/summary';
-// import SmartRoute from './components/SmartRoute/SmartRoute';
-// import PreviousRoutes from './components/PreviousRoutes/PreviousRoutes';
-// import './App.scss'
-// const App: React.FC = () => {
-//   return (
-//     <TripProvider>
-//       <div className='container'>
-//         <div className='form-card'>
-//       <Router>
-//         <Routes>
-//           {/* Route ברירת מחדל ל-Login */}
-//           <Route path="/" element={<Login />} />
-//           <Route path="/step1" element={<Step1 />} />
-//           <Route path="/step2" element={<Step2 />} />
-//           <Route path="/summary" element={<Summary />} />
-//           <Route path="/smart-route" element={<SmartRoute />} />
-//           <Route path="/previous-routes" element={<PreviousRoutes />} />
-//         </Routes>
-//       </Router>
-//       </div>
-//       </div>
-//     </TripProvider>
-//   );
-// };
-
-// export default App;
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -71,7 +26,7 @@ const App: React.FC = () => {
   registerErrorHandler((message, type) => {
     setError({ message, type: type || "api" });
   });
- 
+
 
   return (
     <Provider store={store}>
@@ -94,35 +49,17 @@ const App: React.FC = () => {
                 onClose={() => setError(null)}
               />
             )}
-            
-    
-   
+
+
+
           </div>
+
+
+
         </div>
       </TripProvider>
     </Provider>
   );
 };
-
-
-// const App: React.FC = () => {
-//   return (
-//     <Provider store={store}>
-//       <TripProvider>
-//         <Router>
-//           <Routes>
-//             <Route path="/" element={<Login />} />
-//             <Route path="/step1" element={<Step1 />} />
-//             <Route path="/step2" element={<Step2 />} />
-//             <Route path="/summary" element={<Summary />} />
-//             {/* <Route path="/smart-route" element={<SmartRoute />} /> */}
-//             <Route path="/previous-routes" element={<PreviousRoutes />} />
-//             <Route path="/route-detail" element={<RouteDetail />} />
-//           </Routes>
-//         </Router>
-//       </TripProvider>
-//     </Provider>
-//   );
-// };
 
 export default App;
