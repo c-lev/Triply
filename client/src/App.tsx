@@ -51,8 +51,6 @@ import { useState } from "react";
 import ErrorModal from "./components/errorBox/ErrorBox"
 // import ErrorModal from ".src/components/ErrorModal/ErrorModal";
 import { registerErrorHandler } from "./errors/errorBus";
-
-
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Provider } from 'react-redux';
@@ -62,17 +60,18 @@ import Login from './components/Login/Login';
 import Step1 from './components/step1/step1';
 import Step2 from './components/step2/step2';
 import Summary from './components/summary/summary';
-import SmartRoute from './components/SmartRoute/SmartRoute';
+// import SmartRoute from './components/SmartRoute/SmartRoute';
 import PreviousRoutes from './components/PreviousRoutes/PreviousRoutes';
+import RouteDetail from "./components/RouteDetail/RouteDetail";
 import SplashScreen from './components/SplashScreen';
 import './App.scss';
-
 const App: React.FC = () => {
   const [error, setError] = useState<{ message: string; type: string } | null>(null);
 
   registerErrorHandler((message, type) => {
     setError({ message, type: type || "api" });
   });
+ 
 
   return (
     <Provider store={store}>
@@ -85,10 +84,8 @@ const App: React.FC = () => {
                 <Route path="/step1" element={<Step1 />} />
                 <Route path="/step2" element={<Step2 />} />
                 <Route path="/summary" element={<Summary />} />
-                <Route path="/smart-route" element={<SmartRoute />} />
                 <Route path="/previous-routes" element={<PreviousRoutes />} />
-
-              </Routes>
+                <Route path="/route-detail" element={<RouteDetail />} />              </Routes>
             </Router>
             {error && (
               <ErrorModal
@@ -97,6 +94,9 @@ const App: React.FC = () => {
                 onClose={() => setError(null)}
               />
             )}
+            
+    
+   
           </div>
         </div>
       </TripProvider>
@@ -105,5 +105,24 @@ const App: React.FC = () => {
 };
 
 
-export default App;
+// const App: React.FC = () => {
+//   return (
+//     <Provider store={store}>
+//       <TripProvider>
+//         <Router>
+//           <Routes>
+//             <Route path="/" element={<Login />} />
+//             <Route path="/step1" element={<Step1 />} />
+//             <Route path="/step2" element={<Step2 />} />
+//             <Route path="/summary" element={<Summary />} />
+//             {/* <Route path="/smart-route" element={<SmartRoute />} /> */}
+//             <Route path="/previous-routes" element={<PreviousRoutes />} />
+//             <Route path="/route-detail" element={<RouteDetail />} />
+//           </Routes>
+//         </Router>
+//       </TripProvider>
+//     </Provider>
+//   );
+// };
 
+export default App;

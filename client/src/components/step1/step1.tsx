@@ -57,7 +57,6 @@ const Step1: React.FC = () => {
     navigate('/');
   };
 
-
   const toggleCategory = (category: string) => {
     const updated = categories.includes(category)
       ? categories.filter((c) => c !== category)
@@ -77,7 +76,6 @@ const Step1: React.FC = () => {
             <p>הגדירו את סוג הטיול שאתם מחפשים</p>
           </div>
         </div>
-
 
         <div className="input-group">
           <label>תאריך</label>
@@ -150,10 +148,10 @@ const Step1: React.FC = () => {
           </button>
         </div>
 
-
       </div>
     </div>
  );
 };
 
 export default Step1;
+

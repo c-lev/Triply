@@ -12,7 +12,7 @@ const Summary: React.FC = () => {
   const stepTwo = useSelector((state: RootState) => state.stepTwo);
 
   const handlePrev = () => navigate('/step2');
-  const handlePlan = () => navigate('/smart-route');
+  const handlePlan = () => navigate('/route-detail');
 
   return (
     <div className="summary-container">
