@@ -1,20 +1,7 @@
-// RouteDetail.tsx
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import styles from "./RouteDetail.module.scss";
-
-export interface Stop {
-  time: string;
-  siteName: string;
-  stayDuration: string;
-  notes?: string;
-}
-
-export interface TripRoute {
-  id: string;
-  title: string;
-  greeting?: string;
-  stops: Stop[];
-}
+import RouteTable, { TripRoute } from "./RouteTable";
 
 interface RouteDetailProps {
   route?: TripRoute | null;
@@ -27,9 +14,11 @@ const RouteDetail: React.FC<RouteDetailProps> = ({
   onNewRoute,
   onPreviousRoutes,
 }) => {
+  const navigate = useNavigate();
+
   if (!route) {
     return (
-    <div className={styles.routeContainer}dir="rtl">
+      <div className={styles.routeContainer} dir="rtl">
         <h2>טוען נתוני מסלול...</h2>
       </div>
     );
@@ -38,36 +27,15 @@ const RouteDetail: React.FC<RouteDetailProps> = ({
   return (
     <div className={styles.routeContainer} dir="rtl">
 
-    {/* <div className={styles.container} dir="rtl"> */}
-      {/* ברכת שלום */}
+      {/* ברכה */}
       {route.greeting && (
-        <div className={styles.greeting}>{route.greeting}</div>
+        <div className={styles.greeting}>
+          {route.greeting}
+        </div>
       )}
 
-      {/* כרטיס הטבלה */}
-      <div className={styles.tableCard}>
-        <h2 className={styles.title}>{route.title}</h2>
-
-        <table className={styles.table}>
-          <thead>
-            <tr>
-              <th>שעה</th>
-              <th>שם אתר</th>
-              <th>זמן שהייה</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            {route.stops.map((stop, idx) => (
-              <tr key={idx}>
-                <td>{stop.time}</td>
-                <td>{stop.siteName}</td>
-                <td>{stop.stayDuration}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      {/* טבלה */}
+      <RouteTable route={route} />
 
       {/* כפתורים */}
       <div className={styles.actions}>
@@ -75,7 +43,12 @@ const RouteDetail: React.FC<RouteDetailProps> = ({
           מסלול חדש
         </button>
 
-        <button className={styles.btn} onClick={onPreviousRoutes}>
+        <button
+          className={styles.btn}
+          onClick={() =>
+            onPreviousRoutes ? onPreviousRoutes() : navigate("/routes")
+          }
+        >
           מסלולים קודמים
         </button>
       </div>

@@ -1,0 +1,137 @@
+// TravelRouteList.module.scss
+
+.travelRouteList {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 20px;
+  direction: rtl;
+}
+
+/* ─── STEP HEADER ─── */
+.stepHeader {
+  margin-bottom: 24px;
+
+  h2 {
+    margin: 0;
+    color: #042f2e;
+    font-size: 32px;
+    font-weight: 800;
+  }
+
+  p {
+    margin-top: 8px;
+    color: #374151;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+}
+
+/* ─── STEP CARD / ROUTE CARD ─── */
+.stepCard {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.routeCard {
+  margin-bottom: 12px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 118, 110, 0.15);
+  overflow: hidden;
+  transition: 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 4px 14px rgba(15, 118, 110, 0.1);
+  }
+}
+
+/* ─── שורת הכותרת (לחיצה) ─── */
+.routeRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: rgba(20, 184, 166, 0.05);
+  }
+}
+
+/* ─── משולש ─── */
+.triangle {
+  font-size: 14px;
+  color: #0766a5;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+
+  &.open {
+    transform: rotate(180deg);
+  }
+}
+
+/* ─── כותרת המסלול ─── */
+.routeTitle {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 700;
+  color: #042f2e;
+}
+
+/* ─── אזור תוכן נפתח ─── */
+.routeDetails {
+  padding: 0 18px 18px 18px;
+  border-top: 1px solid rgba(15, 118, 110, 0.12);
+  animation: slideDown 0.25s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 500px;
+  }
+}
+
+/* ─── טבלה ─── */
+.routeTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 14px;
+  font-size: 15px;
+
+  thead th {
+    background: #f0fdfa;
+    color: #0766a5;
+    font-weight: 700;
+    padding: 10px 12px;
+    text-align: center;
+    border-bottom: 2px solid rgba(15, 118, 110, 0.2);
+  }
+
+  tbody td {
+    padding: 10px 12px;
+    text-align: center;
+    color: #374151;
+    border-bottom: 1px solid rgba(15, 118, 110, 0.08);
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  tbody tr:hover {
+    background: rgba(20, 184, 166, 0.04);
+  }
+}
