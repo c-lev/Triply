@@ -58,6 +58,11 @@ const Login: React.FC = () => {
       // לא צריך setError
     }
   };
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+  if (e.key === "Enter" && isValid) {
+    handleLogin();
+  }
+};
   const handleGoogleSuccess = async (credentialResponse: any) => {
     const token = credentialResponse.credential;
     const user: any = jwtDecode(token);
@@ -85,6 +90,7 @@ const Login: React.FC = () => {
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           onBlur={() => setTouched(true)}
+          onKeyDown={handleKeyDown}
         />
       </div>
       {/* טלפון / אימייל */}
@@ -95,6 +101,7 @@ const Login: React.FC = () => {
           value={phoneOrEmail}
           onChange={(e) => setPhoneOrEmail(e.target.value)}
           onBlur={() => setTouched(true)}
+          onKeyDown={handleKeyDown}
         />
       </div>
       {touched && !isValid && (
