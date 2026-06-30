@@ -29,7 +29,7 @@ public class DetailsOfItineraryController : ControllerBase
         return Ok(detailsOfLtineraryEntity);
     }
 
-    [HttpGet("{idLtinerary}")]
+    [HttpGet("get")]
     public async Task<ActionResult<List<DetailsOfLtinerary>>> GetDetailsOfLtinerary(Guid idLtinerary)
     {
         var detailsOfLtinerary = await _context.detailsOfLtineraries

@@ -8,8 +8,8 @@ namespace Server.Model
         [Key]
         public Guid Id {get;set;}
         public string SiteName{get;set;}
-        public int X{get;set;}
-        public int Y{get;set;}
+        public double X{get;set;}
+        public double Y{get;set;}
         public Guid InterestsId{get;set;}
         [ForeignKey("InterestsId")]
         public Interests Interests{get;set;}
@@ -21,8 +21,8 @@ namespace Server.Model
         public DateTime? dateNoEnabked{get;set;} = null;
         public string? descriptionNoEnabked{get;set;} = null;
         public int stayTime{get;set;}
-        public int openingHours{get;set;}
-        public int closingTime{get;set;}
+        public TimeSpan openingHours{get;set;}
+        public TimeSpan closingTime{get;set;}
 
 
     }
@@ -30,12 +30,12 @@ namespace Server.Model
      public  class SitesDTO
     {
         public string SiteName{get;set;}
-        public int X{get;set;}
-        public int Y{get;set;}
+        public double X{get;set;}
+        public double Y{get;set;}
         public Guid InterestsId{get;set;}
         public Guid EreaId{get;set;}
         public int stayTime{get;set;}
-        public int openingHours{get;set;}
-        public int closingTime{get;set;}
+        public TimeSpan openingHours{get;set;}
+        public TimeSpan closingTime{get;set;}
     }
 }

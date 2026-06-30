@@ -53,9 +53,7 @@ const Step1: React.FC = () => {
   const handleNext = () => {
     navigate('/step2');
   };
-  const handlePrev = () => {
-    navigate('/');
-  };
+  
 
   const toggleCategory = (category: string) => {
     const updated = categories.includes(category)

@@ -30,7 +30,7 @@ public class LtineraryController : ControllerBase
 
 
     // GET - מביא מסלולים קודמים לפי מזהה משתמש
-    [HttpGet("{id}")]
+    [HttpGet("get")]
     public async Task<ActionResult<IEnumerable<Interests>>> GetItineraries(Guid id)
     {
         return await _context.interests.Where(i => i.Id == id).ToListAsync();

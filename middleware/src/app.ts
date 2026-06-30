@@ -1,12 +1,13 @@
 console.log("atart app");
 import express from "express";
 import userController from "./controllers/user_controller";
-import ltineraryController from "./controllers/ltinerary_controller";
-import routeController from "./controllers/route_controller";
-import datailsOfLtinerarycontroller from "./controllers/datailsOfLtinerary_controller";
+import fullController from "./controllers/full_controller";
+// import routeController from "./controllers/route_controller";
+// import datailsOfLtinerarycontroller from "./controllers/datailsOfLtinerary_controller";
 import ereaController from "./controllers/erea_controller";
 import interestsController from "./controllers/interests_controller";
 import typeController from "./controllers/type_controller";
+import googelController from "./controllers/googel_controller";
 import cors from "cors";
 const MY_PORT = process.env.MY_PORT;
 const API_CORS = process.env.API_CORS;
@@ -27,12 +28,14 @@ app.get('/', (req, res)=>{
 
 // מחברים את ה־Controllers
 app.use("/api/User", userController);
-app.use("/api/Ltinerary" ,ltineraryController);
-app.use("/api/Site" ,routeController);
-app.use("/api/DetailsOfLtinerary", datailsOfLtinerarycontroller);
+// app.use("/api/Ltinerary" ,ltineraryController);
+// app.use("/api/Site" ,routeController);
+// app.use("/api/DetailsOfLtinerary", datailsOfLtinerarycontroller);
 app.use("/api/Erea",ereaController);
 app.use("/api/Interests",interestsController);
 app.use("/api/Type",typeController);
+app.use("/api/trip",fullController);
+app.use("/api/googel",googelController);
 
 
 // app.site("/api/site")
