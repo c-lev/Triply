@@ -12,8 +12,8 @@ using Server.Data;
 namespace server.Migrations
 {
     [DbContext(typeof(AllTables))]
-    [Migration("20260629151556_UpdateSitesCoordinates")]
-    partial class UpdateSitesCoordinates
+    [Migration("20260630115923_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -123,8 +123,8 @@ namespace server.Migrations
                     b.Property<double>("Y")
                         .HasColumnType("float");
 
-                    b.Property<int>("closingTime")
-                        .HasColumnType("int");
+                    b.Property<TimeSpan>("closingTime")
+                        .HasColumnType("time");
 
                     b.Property<DateTime?>("dateNoEnabked")
                         .HasColumnType("datetime2");
@@ -135,8 +135,8 @@ namespace server.Migrations
                     b.Property<bool>("enabled")
                         .HasColumnType("bit");
 
-                    b.Property<int>("openingHours")
-                        .HasColumnType("int");
+                    b.Property<TimeSpan>("openingHours")
+                        .HasColumnType("time");
 
                     b.Property<int>("stayTime")
                         .HasColumnType("int");

@@ -66,16 +66,16 @@ namespace server.Migrations
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     SiteName = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    X = table.Column<int>(type: "int", nullable: false),
-                    Y = table.Column<int>(type: "int", nullable: false),
+                    X = table.Column<double>(type: "float", nullable: false),
+                    Y = table.Column<double>(type: "float", nullable: false),
                     InterestsId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     EreaId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     enabled = table.Column<bool>(type: "bit", nullable: false),
                     dateNoEnabked = table.Column<DateTime>(type: "datetime2", nullable: true),
                     descriptionNoEnabked = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     stayTime = table.Column<int>(type: "int", nullable: false),
-                    openingHours = table.Column<int>(type: "int", nullable: false),
-                    closingTime = table.Column<int>(type: "int", nullable: false)
+                    openingHours = table.Column<TimeSpan>(type: "time", nullable: false),
+                    closingTime = table.Column<TimeSpan>(type: "time", nullable: false)
                 },
                 constraints: table =>
                 {
