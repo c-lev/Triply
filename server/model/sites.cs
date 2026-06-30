@@ -21,8 +21,8 @@ namespace Server.Model
         public DateTime? dateNoEnabked{get;set;} = null;
         public string? descriptionNoEnabked{get;set;} = null;
         public int stayTime{get;set;}
-        public TimeSpan openingHours{get;set;}
-        public TimeSpan closingTime{get;set;}
+        public int openingHours{get;set;}
+        public int closingTime{get;set;}
 
 
     }
@@ -35,7 +35,7 @@ namespace Server.Model
         public Guid InterestsId{get;set;}
         public Guid EreaId{get;set;}
         public int stayTime{get;set;}
-        public TimeSpan openingHours{get;set;}
-        public TimeSpan closingTime{get;set;}
+        public int openingHours{get;set;}
+        public int closingTime{get;set;}
     }
 }
