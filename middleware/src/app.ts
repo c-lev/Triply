@@ -7,6 +7,7 @@ import fullController from "./controllers/full_controller";
 import ereaController from "./controllers/erea_controller";
 import interestsController from "./controllers/interests_controller";
 import typeController from "./controllers/type_controller";
+import googelController from "./controllers/googel_controller";
 import cors from "cors";
 const MY_PORT = process.env.MY_PORT;
 const API_CORS = process.env.API_CORS;
@@ -33,7 +34,8 @@ app.use("/api/User", userController);
 app.use("/api/Erea",ereaController);
 app.use("/api/Interests",interestsController);
 app.use("/api/Type",typeController);
-app.use("/api/trip",fullController)
+app.use("/api/trip",fullController);
+app.use("/api/googel",googelController);
 
 
 // app.site("/api/site")
