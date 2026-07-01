@@ -14,6 +14,6 @@ WORKDIR /app
 
 COPY --from=build /app/publish .
 
-EXPOSE 5010
+EXPOSE 5000
 
 ENTRYPOINT ["dotnet", "server.dll"]

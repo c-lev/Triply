@@ -21,7 +21,7 @@ services:
 
     environment:
       ACCEPT_EULA: "Y"
-      SA_PASSWORD: ${SA_PADDWORD}
+      SA_PASSWORD: ${SA_PASSWORD}
 
     ports:
       - "${SQL_PORT}:${SQL_PORT_}"

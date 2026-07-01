@@ -60,6 +60,16 @@ if (!app.Environment.IsEnvironment("Testing"))
     await new TypeSeeder(context)
         .SeedFromCsv(Path.Combine(basePath, "data", "text", "type.csv"));
 }
+// using (var scope = app.Services.CreateAsyncScope())
+// {
+//     var db=scope.ServiceProvider.GetRequiredService<TaskDbContext>();
+//     db.Database.Migrate();
+
+// }
+// if (app.Environment.IsDevelopment())
+// {
+//     app.MapOpenApi();
+// }
 
 // =========================
 // PIPELINE
@@ -74,4 +84,4 @@ app.MapControllers();
 
 app.Run();
 
-public partial class Program { }
+//public partial class Program { }
