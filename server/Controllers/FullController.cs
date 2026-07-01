@@ -16,10 +16,17 @@ public class FullController : ControllerBase
     public async Task<ActionResult> GetFull([FromBody] Guid customerId)
     {
         var data = await _context.ltineraries
-            .Where(t => t.UsersId == customerId)
-            .Include(t => t.detailsOfLtinerary)
-                .ThenInclude(d => d.Sites)
-            .ToListAsync();
+      .Where(t => t.UsersId == customerId)
+      .Include(t => t.detailsOfLtinerary)
+          .ThenInclude(d => d.Sites)
+      .ToListAsync();
+
+        foreach (var item in data)
+        {
+            item.detailsOfLtinerary = item.detailsOfLtinerary
+                .OrderBy(d => d.Place)
+                .ToList();
+        }
 
         return Ok(data);
     }
