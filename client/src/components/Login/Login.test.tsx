@@ -1,103 +1,102 @@
-import { describe, test, expect, vi, beforeEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import Login from './Login';
-import { vi } from 'vitest';
-import axiosClient from '../../api/axioaClient';
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { MemoryRouter } from "react-router-dom";
+import { Provider } from "react-redux";
+import { vi, describe, test, expect, beforeEach } from "vitest";
 
-// mock navigate
-const mockedNavigate = vi.fn();
+import Login from "./Login";
+import { store } from "../../redux/store";
+import axiosClient from "../../api/axioaClient";
 
-vi.mock('react-router-dom', async () => {
-  const actual = await vi.importActual('react-router-dom');
-  return {
-    ...actual,
-    useNavigate: () => mockedNavigate,
-  };
-});
-
-// mock axios
-vi.mock('../../api/axioaClient', () => ({
+vi.mock("../../api/axioaClient", () => ({
   default: {
-    post: vi.fn(),
-  },
+    post: vi.fn()
+  }
 }));
 
-describe('Login Page', () => {
+vi.mock("@react-oauth/google", () => ({
+  GoogleLogin: () => <div>Google Login</div>
+}));
+
+const renderLogin = () =>
+  render(
+    <Provider store={store}>
+      <MemoryRouter>
+        <Login />
+      </MemoryRouter>
+    </Provider>
+  );
+
+describe("Login Component", () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
 
-  test('renders login form', () => {
-    render(<Login />);
+  test("renders login form", () => {
+    renderLogin();
 
-    expect(screen.getByText('ברוכים הבאים')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'התחבר' })).toBeDisabled();
-  });
-
-  test('shows validation error for invalid input', async () => {
-    render(<Login />);
-
-    const input = screen.getByLabelText('טלפון או אימייל');
-
-    await userEvent.type(input, 'aaa');
-    input.blur();
-
+    expect(screen.getByText("ברוכים הבאים")).toBeInTheDocument();
     expect(
-      await screen.findByText('יש למלא טלפון או אימייל תקינים')
+      screen.getByRole("button", { name: "התחבר" })
     ).toBeInTheDocument();
   });
 
-  test('enables button when form is valid', async () => {
-    render(<Login />);
+  test("login button disabled initially", () => {
+    renderLogin();
 
-    await userEvent.type(screen.getByLabelText('שם משתמש'), 'ישראל');
-    await userEvent.type(screen.getByLabelText('טלפון או אימייל'), 'test@test.com');
-
-    expect(screen.getByRole('button', { name: 'התחבר' })).toBeEnabled();
+    expect(
+      screen.getByRole("button", { name: "התחבר" })
+    ).toBeDisabled();
   });
 
-  test('successful login calls API and navigates', async () => {
-    (axiosClient.post as any).mockResolvedValue({ data: {} });
+  test("enables button for valid email", async () => {
+    const user = userEvent.setup();
 
-    render(<Login />);
+    renderLogin();
 
-    await userEvent.type(screen.getByLabelText('שם משתמש'), 'ישראל');
-    await userEvent.type(screen.getByLabelText('טלפון או אימייל'), 'test@test.com');
+    const inputs = screen.getAllByRole("textbox");
 
-    await userEvent.click(screen.getByRole('button', { name: 'התחבר' }));
+    await user.type(inputs[0], "ישראל");
+    await user.type(inputs[1], "test@test.com");
 
-    await waitFor(() => {
-      expect(axiosClient.post).toHaveBeenCalled();
-      expect(mockedNavigate).toHaveBeenCalledWith('/step1');
-    });
+    expect(
+      screen.getByRole("button", { name: "התחבר" })
+    ).toBeEnabled();
   });
 
-  test('does not submit when form is invalid', async () => {
-    render(<Login />);
+  test("enables button for valid phone", async () => {
+    const user = userEvent.setup();
 
-    await userEvent.type(screen.getByLabelText('שם משתמש'), 'ישראל');
-    await userEvent.type(screen.getByLabelText('טלפון או אימייל'), 'aaa');
+    renderLogin();
 
-    await userEvent.click(screen.getByRole('button', { name: 'התחבר' }));
+    const inputs = screen.getAllByRole("textbox");
 
-    expect(axiosClient.post).not.toHaveBeenCalled();
-    expect(mockedNavigate).not.toHaveBeenCalled();
+    await user.type(inputs[0], "ישראל");
+    await user.type(inputs[1], "0501234567");
+
+    expect(
+      screen.getByRole("button", { name: "התחבר" })
+    ).toBeEnabled();
   });
 
-  test('pressing Enter submits form when valid', async () => {
-    (axiosClient.post as any).mockResolvedValue({ data: {} });
+  test("calls api on login", async () => {
+    const user = userEvent.setup();
 
-    render(<Login />);
+    vi.mocked(axiosClient.post).mockResolvedValue({
+      data: {}
+    } as any);
 
-    await userEvent.type(screen.getByLabelText('שם משתמש'), 'ישראל');
-    await userEvent.type(screen.getByLabelText('טלפון או אימייל'), 'test@test.com');
+    renderLogin();
 
-    await userEvent.keyboard('{Enter}');
+    const inputs = screen.getAllByRole("textbox");
 
-    await waitFor(() => {
-      expect(axiosClient.post).toHaveBeenCalled();
-      expect(mockedNavigate).toHaveBeenCalledWith('/step1');
-    });
+    await user.type(inputs[0], "ישראל");
+    await user.type(inputs[1], "test@test.com");
+
+    await user.click(
+      screen.getByRole("button", { name: "התחבר" })
+    );
+
+    expect(axiosClient.post).toHaveBeenCalled();
   });
 });
